@@ -61,15 +61,20 @@ export default {
 		},
 	},
 
+	setup() {
+		const store = useHealthStore()
+		const { person, canEdit } = storeToRefs(store)
+		
+		return {
+			store,
+			person,
+			canEdit,
+		}
+	},
 	data() {
 		return {
 			motivation: null,
 		}
-	},
-
-	computed: {
-		...mapState([]),
-		...mapGetters(['person', 'canEdit']),
 	},
 
 	watch: {
@@ -119,9 +124,9 @@ export default {
 	}
 
 	.widget {
-		border: 1px solid gray;
+		border: 1px solid var(--color-border);
 		border-radius: 4px;
-		background-color: #80808026;
+		background-color: var(--color-background-dark);
 		padding: 4px;
 		width: 100px;
 		margin: 10px;
@@ -135,7 +140,7 @@ export default {
 	}
 
 	.widget .date {
-		color: gray;
+		color: var(--color-text-lighter);
 		font-size: 0.8em;
 		text-align: right;
 	}

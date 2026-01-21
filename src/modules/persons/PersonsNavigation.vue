@@ -27,13 +27,13 @@
 				:key="index"
 				:title="p.name"
 				:allow-collapse="true"
-				:open="index === 0"
+				:open="index === activePersonId"
 				:editable="p.permissions['PERMISSION_MANAGE']"
 				:edit-label="t('health-connect', 'Edit name')"
-				:class="(index === activePersonId)?'active-person':''"
+				:class="{'active-person': index === activePersonId}"
 				@update:menuOpen="menuOpenPersonId = index"
 				@update:title="personUpdateName"
-				@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'person')"
+				@click="handlePersonClick(index, $event)"
 			>
 				<template #icon>
 					<IconPerson :size="20" />
@@ -60,50 +60,50 @@
 					v-if="p.enabledModuleWeight"
 					:title="t('health-connect', 'Weight')"
 					icon="icon-quota"
-					:class="(activeModule === 'weight' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'weight')"
+					:class="{'active-module': activeModule === 'weight' && index === activePersonId}"
+					@click="handleModuleClick(index, 'weight', $event)"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleFeeling"
 					:title="t('health-connect', 'Feeling')"
 					icon="icon-category-monitoring"
-					:class="(activeModule === 'feeling' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'feeling')"
+					:class="{'active-module': activeModule === 'feeling' && index === activePersonId}"
+					@click="handleModuleClick(index, 'feeling', $event)"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleMeasurement"
 					:title="t('health-connect', 'Measurement')"
 					icon="icon-home"
-					:class="(activeModule === 'measurement' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'measurement')"
+					:class="{'active-module': activeModule === 'measurement' && index === activePersonId}"
+					@click="handleModuleClick(index, 'measurement', $event)"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleSleep"
 					:title="t('health-connect', 'Sleep')"
 					icon="icon-download"
-					:class="(activeModule === 'sleep' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'sleep')"
+					:class="{'active-module': activeModule === 'sleep' && index === activePersonId}"
+					@click="handleModuleClick(index, 'sleep', $event)"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleSmoking"
 					:title="t('health-connect', 'Smoking')"
 					icon="icon-address"
-					:class="(activeModule === 'smoking' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'smoking')"
+					:class="{'active-module': activeModule === 'smoking' && index === activePersonId}"
+					@click="handleModuleClick(index, 'smoking', $event)"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleActivities"
 					:title="t('health-connect', 'Activities')"
 					icon="icon-upload"
-					:class="(activeModule === 'activities' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'activities')"
+					:class="{'active-module': activeModule === 'activities' && index === activePersonId}"
+					@click="handleModuleClick(index, 'activities', $event)"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleMedicine"
 					:title="t('health-connect', 'Medication')"
 					icon="icon-public"
-					:class="(activeModule === 'medicine' && index === activePersonId)?'active-module':''"
-					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'medicine')"
+					:class="{'active-module': activeModule === 'medicine' && index === activePersonId}"
+					@click="handleModuleClick(index, 'medicine', $event)"
 				/>
 			</NcAppNavigationItem>
 			<NcAppNavigationNewItem
@@ -174,6 +174,16 @@ export default {
 		},
 	},
 	methods: {
+		handlePersonClick(index, event) {
+			event?.stopPropagation()
+			this.store.setActivePerson(index)
+			this.store.setActiveModule('person')
+		},
+		handleModuleClick(index, module, event) {
+			event?.stopPropagation()
+			this.store.setActivePerson(index)
+			this.store.setActiveModule(module)
+		},
 		openLink(link) {
 			window.open(link, '_blank')
 		},
@@ -191,3 +201,28 @@ export default {
 	},
 }
 </script>
+<style lang="scss" scoped>
+	:deep(.active-person) {
+		.app-navigation-entry-link {
+			background-color: var(--color-primary-element-light);
+			font-weight: 600;
+		}
+	}
+
+	:deep(.active-module) {
+		.app-navigation-entry-link {
+			background-color: var(--color-primary-element);
+			color: var(--color-primary-element-text);
+			font-weight: 600;
+		}
+	}
+
+	:deep(.app-navigation-entry-wrapper) {
+		.app-navigation-entry-link {
+			&:hover,
+			&:focus {
+				background-color: var(--color-background-hover);
+			}
+		}
+	}
+</style>

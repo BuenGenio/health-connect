@@ -55,8 +55,6 @@
 
 <script>
 import { NcProgressBar } from '@nextcloud/vue'
-import { useHealthStore } from '../../../store/index.js'
-import { storeToRefs } from 'pinia'
 
 export default {
 	name: 'TextResultsLooseWeight',
@@ -86,8 +84,6 @@ export default {
 		},
 	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'weightData']),
-		...mapGetters(['person']),
 		getProgressbarValue() {
 			if (!this.weight || !this.initialWeight) {
 				return null
@@ -130,7 +126,7 @@ export default {
 
 	.bountyBox {
 		padding: 10px;
-		border: 1px solid #80808073;
+		border: 1px solid var(--color-border);
 		margin: 20px;
 		width: fit-content;
 	}

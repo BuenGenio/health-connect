@@ -36,6 +36,7 @@
 <script>
 import DataTable from '../../shared/DataTable.vue'
 import MixinBmi from './MixinBmi.js'
+import { useHealthStore } from '../../store/index.js'
 
 export default {
 	name: 'WeightTable',
@@ -43,6 +44,12 @@ export default {
 		DataTable,
 	},
 	mixins: [MixinBmi],
+	setup() {
+		const store = useHealthStore()
+		return {
+			store,
+		}
+	},
 	props: {
 		data: {
 			type: Array,

@@ -56,9 +56,19 @@ export default {
 		FeelingChart,
 		FeelingTable,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, feelingDatasets, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			feelingDatasets,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'feelingDatasets', 'loading']),
-		...mapGetters(['person']),
 		feelingData() {
 			return !this.feelingDatasets
 				? null

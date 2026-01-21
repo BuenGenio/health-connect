@@ -77,9 +77,19 @@ export default {
 		MeasurementTable,
 		MeasurementDetailChart,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, measurementDatasets, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			measurementDatasets,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'measurementDatasets', 'loading']),
-		...mapGetters(['person']),
 		measurementData() {
 			return !this.measurementDatasets
 				? null

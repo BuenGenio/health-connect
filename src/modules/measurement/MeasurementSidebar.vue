@@ -92,9 +92,36 @@ export default {
 	components: {
 		NcActionCheckbox,
 	},
-	computed: {
-		...mapState(['activeModule', 'showSidebar']),
-		...mapGetters(['person']),
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, person } = storeToRefs(store)
+		
+		return {
+			store,
+			activeModule,
+			showSidebar,
+			person,
+		}
 	},
 }
 </script>
+<style lang="scss" scoped>
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+		padding: 0;
+	}
+
+	li h3 {
+		margin-top: 20px;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid var(--color-border);
+		font-weight: 600;
+	}
+</style>

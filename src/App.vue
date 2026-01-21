@@ -157,7 +157,9 @@ export default {
 	}
 
 	.content-wrapper {
-		padding: 35px 10px 10px 10px;
+		padding: 44px;
+		min-height: 100%;
+		background-color: var(--color-main-background);
 	}
 
 	.detailsMainInfo {
@@ -203,15 +205,15 @@ export default {
 	}
 
 	.app-sidebar-tabs h3 {
-		border-bottom: 1px solid #80808057;
+		border-bottom: 1px solid var(--color-border);
 	}
 
 	.green {
-		color: #19880C;
+		color: var(--color-success);
 	}
 
 	.red {
-		color: #bd1500;
+		color: var(--color-error);
 	}
 
 </style>

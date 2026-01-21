@@ -9,71 +9,87 @@
 		<NcAppSidebarTab
 			id="person"
 			:name="t('health-connect', 'Person')"
-			icon="icon-user"
 			:order="0"
 		>
+			<template #icon>
+				<span class="icon-user"></span>
+			</template>
 			<PersonsSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			id="sharing"
 			:name="t('health-connect', 'Share')"
-			icon="icon-share"
 			:order="0.5"
 		>
+			<template #icon>
+				<span class="icon-share"></span>
+			</template>
 			<SharingSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			v-if="person.enabledModuleWeight"
 			id="weight"
 			:name="t('health-connect', 'Weight')"
-			icon="icon-quota"
 			:order="1"
 		>
+			<template #icon>
+				<span class="icon-quota"></span>
+			</template>
 			<WeightSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			v-if="person.enabledModuleFeeling"
 			id="feeling"
 			:name="t('health-connect', 'Feeling')"
-			icon="icon-category-monitoring"
 			:order="2"
 		>
+			<template #icon>
+				<span class="icon-category-monitoring"></span>
+			</template>
 			<FeelingSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			v-if="person.enabledModuleMeasurement"
 			id="measurement"
 			:name="t('health-connect', 'Measurement')"
-			icon="icon-home"
 			:order="3"
 		>
+			<template #icon>
+				<span class="icon-home"></span>
+			</template>
 			<MeasurementSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			v-if="person.enabledModuleSleep"
 			id="sleep"
 			:name="t('health-connect', 'Sleep')"
-			icon="icon-download"
 			:order="4"
 		>
+			<template #icon>
+				<span class="icon-download"></span>
+			</template>
 			<SleepSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			v-if="person.enabledModuleSmoking"
 			id="smoking"
 			:name="t('health-connect', 'Smoking')"
-			icon="icon-address"
 			:order="5"
 		>
+			<template #icon>
+				<span class="icon-address"></span>
+			</template>
 			<SmokingSidebar />
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			v-if="person.enabledModuleActivities"
 			id="activities"
 			:name="t('health-connect', 'Activities')"
-			icon="icon-upload"
 			:order="6"
 		>
+			<template #icon>
+				<span class="icon-upload"></span>
+			</template>
 			<ActivitiesSidebar />
 		</NcAppSidebarTab>
 	</NcAppSidebar>

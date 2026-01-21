@@ -135,9 +135,19 @@ export default {
 		TextResultsNoData,
 		WeightTable,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, rWeightDatasets, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			rWeightDatasets,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'rWeightDatasets', 'loading']),
-		...mapGetters(['person']),
 		getProgressbarValue() {
 			const lostAlready = this.weightTargetInitialWeight - this.lastWeight
 			const wantToLost = this.weightTargetInitialWeight - this.weightTarget

@@ -66,9 +66,19 @@ export default {
 		SmokingTable,
 		SmokingSavedMoney,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, smokingDatasets, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			smokingDatasets,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'smokingDatasets', 'loading']),
-		...mapGetters(['person']),
 		smokingData() {
 			return !this.smokingDatasets
 				? null

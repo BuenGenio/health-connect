@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+js/
+css/
+dist/
+
+# PHP files (handled by PHP-CS-Fixer)
+**/*.php
+
+# Lock files
+package-lock.json
+composer.lock
+
+# Generated files
+patches/
+*.patch
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Other
+*.log
+.DS_Store

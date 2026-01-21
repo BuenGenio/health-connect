@@ -56,9 +56,19 @@ export default {
 		SleepChart,
 		SleepTable,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, sleepDatasets, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			sleepDatasets,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'sleepDatasets', 'loading']),
-		...mapGetters(['person']),
 		sleepData() {
 			return !this.sleepDatasets
 				? null

@@ -36,11 +36,18 @@
 <script>
 import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
+import { useHealthStore } from '../../store/index.js'
 
 export default {
 	name: 'SleepTable',
 	components: {
 		DataTable,
+	},
+	setup() {
+		const store = useHealthStore()
+		return {
+			store,
+		}
 	},
 	props: {
 		data: {

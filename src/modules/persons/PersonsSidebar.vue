@@ -194,17 +194,34 @@ export default {
 	}
 
 	.subli {
-		border-left: 5px solid #8080804a;
-		border-top: 5px solid #8080804a;
+		border-left: 5px solid var(--color-border);
+		border-top: 5px solid var(--color-border);
 		padding-left: 8px;
 	}
 
-	li h3 {
-		border-bottom: 1px solid #80808057;
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
 	}
 
-	li h3, li h4 {
+	li {
+		margin: 0;
+		padding: 0;
+	}
+
+	li h3 {
 		margin-top: 20px;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid var(--color-border);
+		font-weight: 600;
+	}
+
+	li h4 {
+		margin-top: 16px;
+		margin-bottom: 8px;
+		font-weight: 500;
 	}
 
 	h4 span {

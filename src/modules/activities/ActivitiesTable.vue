@@ -36,6 +36,7 @@
 <script>
 import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
+import { useHealthStore } from '../../store/index.js'
 
 export default {
 	name: 'ActivitiesTable',
@@ -51,6 +52,12 @@ export default {
 			type: Object,
 			default: null,
 		},
+	},
+	setup() {
+		const store = useHealthStore()
+		return {
+			store,
+		}
 	},
 	computed: {
 		headerDefinition() {

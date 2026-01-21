@@ -1,6 +1,7 @@
 module.exports = {
 	extends: [
-		'@nextcloud',
+		'@nextcloud/eslint-config/vue3',
+		'prettier', // Must be last to override conflicting rules
 	],
 	rules: {
 		// no ending html tag on a new line (was warn in "vue/strongly-recommended")
@@ -8,4 +9,13 @@ module.exports = {
 		// do not require JSDoc comments
 		'jsdoc/require-jsdoc': 'off',
 	},
+	overrides: [
+		{
+			files: ['**/*.vue'],
+			rules: {
+				// Allow first attribute on same line as tag
+				'vue/first-attribute-linebreak': 'off',
+			},
+		},
+	],
 }

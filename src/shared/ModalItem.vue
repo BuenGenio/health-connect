@@ -38,20 +38,32 @@
 
 <template>
 	<div>
-		<button
-			:class="{[icon]: icon !== null}"
+		<NcButton
+			:type="icon === null ? 'primary' : 'tertiary'"
 			@click="showModal = true"
 		>
-			{{ icon === null ? t('health-connect', 'Add new {eName}', {eName: entityName}) : '' }}
-		</button>
-		<NcModal v-if="showModal" title="add item" @close="showModal = false">
+			<template v-if="icon" #default-icon>
+				<span :class="icon"></span>
+			</template>
+			<template v-if="icon === 'icon-add'">
+				{{ t('health-connect', 'Add', {}) }}
+			</template>
+			<template v-else-if="icon === 'icon-rename'">
+				{{ t('health-connect', 'Edit', {}) }}
+			</template>
+			<template v-else-if="icon === null">
+				{{ t('health-connect', 'Add new {eName}', {eName: entityName}) }}
+			</template>
+		</NcButton>
+		<NcModal 
+			:show="showModal"
+			:name="inputMode === 'add' ? t('health-connect', 'Add new {entityName}', { entityName: entityName }) : t('health-connect', 'Edit {entityName}', { entityName: entityName })" 
+			@update:show="showModal = $event"
+			@close="closeModal"
+			size="normal"
+			container="body"
+		>
 			<div class="modal__content">
-				<h1 v-if="inputMode === 'add'">
-					{{ t('health-connect', 'Add new {entityName}', { entityName: entityName }) }}
-				</h1>
-				<h1 v-if="inputMode === 'edit'">
-					{{ t('health-connect', 'Edit {entityName}', { entityName: entityName }) }}
-				</h1>
 				<div class="scrollable">
 					<div
 						v-for="(h, index) in header"
@@ -66,95 +78,104 @@
 							{{ h.hint }}
 						</div>
 						<div v-if="h.type === 'date'">
-							<input
+							<NcTextField
 								v-model="values[h.columnId]"
 								type="date"
 								class="widthfitcontent"
-							>
+							/>
 						</div>
 						<div v-else-if="h.type === 'datetime'">
-							<input
+							<NcTextField
 								v-model="values[h.columnId]"
 								type="datetime-local"
 								class="widthfitcontent"
-							>
+							/>
 						</div>
 						<div v-else-if="h.type === 'select'" class="wrapper">
-							<NcSelectTags
+							<NcSelect
 								v-model="values[h.columnId]"
 								:options="h.options"
-								track-by="id"
-								label="label"
 							/>
 						</div>
 						<div v-else-if="h.type === 'multiselect'" class="wrapper">
-							<NcSelectTags
+							<NcSelect
 								v-model="values[h.columnId]"
 								:options="h.options"
 								:multiple="true"
+								:keep-open="true"
 							/>
-							<div v-if="values[h.columnId]">
-								<div v-for="(selection, i) in values[h.columnId]" :key="i">
-									{{ selection.label }}
-								</div>
-							</div>
 						</div>
 						<div v-else-if="h.type === 'longtext'">
-							<textarea v-model="values[h.columnId]" :placeholder="(h.placeholder !== undefined) ? h.placeholder : ''" />
+							<NcTextField
+								v-model="values[h.columnId]"
+								:placeholder="(h.placeholder !== undefined) ? h.placeholder : ''"
+								type="textarea"
+								:rows="4"
+							/>
 						</div>
 						<div v-else-if="h.type === 'boolean'">
-							<input :id="h.columnId" v-model="values[h.columnId]" type="checkbox">
-							<label :for="h.columnId">
+							<NcCheckboxRadioSwitch
+								:id="h.columnId"
+								v-model="values[h.columnId]"
+								type="switch"
+							>
 								{{
-									values[h.columnId] && values[h.columnId] === true ? h.textTrue ? h.textTrue : 'On' : h.textFalse ? h.textFalse : 'Off'
+									values[h.columnId] && values[h.columnId] === true ? h.textTrue ? h.textTrue : t('health-connect', 'On') : h.textFalse ? h.textFalse : t('health-connect', 'Off')
 								}}
-							</label>
+							</NcCheckboxRadioSwitch>
 						</div>
 						<div v-else-if="h.type === 'number'">
-							<input
+							<NcTextField
 								v-model="values[h.columnId]"
-								type="Number"
-								:min="'min' in h ? h.min : ''"
-								:max="'max' in h ? h.max : ''"
+								type="number"
+								:min="'min' in h ? h.min : undefined"
+								:max="'max' in h ? h.max : undefined"
 								class="widthfitcontent"
-							>
+							/>
 						</div>
 						<div v-else-if="h.type === 'text'">
-							<input
+							<NcTextField
 								v-model="values[h.columnId]"
+								type="text"
 								class="widthfitcontent"
-							>
+							/>
 						</div>
 						<div v-else-if="h.type === 'calculate'">
 							{{ t('health-connect', 'Will be calculated', {}) }}
 						</div>
 					</div>
 				</div>
-				<button
-					class="primary"
-					@click="sendData"
-				>
-					{{ t('health-connect', 'Send {eName}', {eName: entityName}) }}
-				</button>
-				<button
-					@click="closeModal"
-				>
-					{{ t('health-connect', 'Cancel', {}) }}
-				</button>
+				<div class="modal__actions">
+					<NcButton
+						type="primary"
+						@click="sendData"
+					>
+						{{ t('health-connect', 'Send {eName}', {eName: entityName}) }}
+					</NcButton>
+					<NcButton
+						type="secondary"
+						@click="closeModal"
+					>
+						{{ t('health-connect', 'Cancel', {}) }}
+					</NcButton>
+				</div>
 			</div>
 		</NcModal>
 	</div>
 </template>
 
 <script>
-import { NcModal, NcSelectTags } from '@nextcloud/vue'
+import { NcModal, NcSelect, NcTextField, NcButton, NcCheckboxRadioSwitch } from '@nextcloud/vue'
 import moment from '@nextcloud/moment'
 
 export default {
 	name: 'ModalItem',
 	components: {
 		NcModal,
-		NcSelectTags,
+		NcSelect,
+		NcTextField,
+		NcButton,
+		NcCheckboxRadioSwitch,
 	},
 	props: {
 		header: {
@@ -188,6 +209,18 @@ export default {
 			showModal: false,
 		}
 	},
+	computed: {
+		buttonText() {
+			if (this.icon === 'icon-add') {
+				return t('health-connect', 'Add', {})
+			} else if (this.icon === 'icon-rename') {
+				return t('health-connect', 'Edit', {})
+			} else if (this.icon === null) {
+				return t('health-connect', 'Add new {eName}', { eName: this.entityName })
+			}
+			return ''
+		},
+	},
 	watch: {
 		itemData(newItemData) {
 			// console.debug('newItemData', newItemData)
@@ -200,22 +233,25 @@ export default {
 	methods: {
 		sendData() {
 			// console.debug('modal transform values', this.values)
-			for (const [key] of Object.entries(this.values)) {
-				if (this.values[key] && Number.isInteger(this.values[key].id)) {
-					this.values[key] = this.values[key].id
-				} else if (Array.isArray(this.values[key])) {
-					const d = []
-					this.values[key].forEach(item => {
-						// console.debug('entry', { item: item, i: i })
-						d.push(item)
-					})
-					this.values[key] = JSON.stringify(d)
+			const transformedValues = { ...this.values }
+			for (const [key] of Object.entries(transformedValues)) {
+				// Handle select (single selection) - extract id from object
+				if (transformedValues[key] && typeof transformedValues[key] === 'object' && !Array.isArray(transformedValues[key]) && Number.isInteger(transformedValues[key].id)) {
+					transformedValues[key] = transformedValues[key].id
+				} else if (Array.isArray(transformedValues[key])) {
+					// Handle multiselect - check if array contains objects with id
+					if (transformedValues[key].length > 0 && typeof transformedValues[key][0] === 'object' && Number.isInteger(transformedValues[key][0].id)) {
+						// Extract ids from objects
+						transformedValues[key] = transformedValues[key].map(item => item.id)
+					}
+					// For multiselect, stringify the array
+					transformedValues[key] = JSON.stringify(transformedValues[key])
 				}
 			}
-			// console.debug('modal send values', this.values)
+			// console.debug('modal send values', transformedValues)
 
 			// eslint-disable-next-line vue/custom-event-name-casing
-			this.$emit('addItem', this.values)
+			this.$emit('addItem', transformedValues)
 			this.resetValues()
 			this.showModal = false
 		},
@@ -258,16 +294,46 @@ export default {
 				if ('default' in h && h.default instanceof Function && !(h.columnId in this.values)) {
 					this.values[h.columnId] = h.default()
 				}
-				if (h.columnId === 'date') {
+				// Ensure all values are initialized (not null/undefined) for form fields
+				if (!(h.columnId in this.values) || this.values[h.columnId] === null || this.values[h.columnId] === undefined) {
+					if (h.type === 'number') {
+						this.values[h.columnId] = ''
+					} else if (h.type === 'text' || h.type === 'longtext') {
+						this.values[h.columnId] = ''
+					} else if (h.type === 'date' || h.type === 'datetime') {
+						this.values[h.columnId] = ''
+					} else if (h.type === 'boolean') {
+						this.values[h.columnId] = false
+					} else if (h.type === 'select' || h.type === 'multiselect') {
+						this.values[h.columnId] = h.type === 'multiselect' ? [] : null
+					}
+				}
+				if (h.columnId === 'date' && this.values[h.columnId]) {
 					// this.values[h.columnId] = new Date(this.values[h.columnId]).toISOString().slice(0, 10)
 					this.values[h.columnId] = moment(this.values[h.columnId]).format('YYYY-MM-DD')
 				}
-				if (h.columnId === 'datetime' || h.columnId === 'asleep' || h.columnId === 'wakeup') {
+				if ((h.columnId === 'datetime' || h.columnId === 'asleep' || h.columnId === 'wakeup') && this.values[h.columnId]) {
 					this.values[h.columnId] = moment(this.values[h.columnId]).format('YYYY-MM-DDTHH:mm')
+				}
+				if (h.type === 'select' && h.options && this.values[h.columnId] !== null && this.values[h.columnId] !== undefined) {
+					// Convert ID to option object for NcSelect
+					const option = h.options.find(opt => opt.id === this.values[h.columnId])
+					if (option) {
+						this.values[h.columnId] = option
+					}
 				}
 				if (h.type === 'multiselect') {
 					if (typeof this.values[h.columnId] === 'string') {
-						this.values[h.columnId] = JSON.parse(this.values[h.columnId])
+						const ids = JSON.parse(this.values[h.columnId])
+						// Convert array of IDs to array of option objects for NcSelect
+						if (Array.isArray(ids) && h.options) {
+							this.values[h.columnId] = ids.map(id => h.options.find(opt => opt.id === id)).filter(opt => opt !== undefined)
+						} else {
+							this.values[h.columnId] = ids
+						}
+					} else if (Array.isArray(this.values[h.columnId]) && h.options && this.values[h.columnId].length > 0 && typeof this.values[h.columnId][0] === 'number') {
+						// Convert array of IDs to array of option objects
+						this.values[h.columnId] = this.values[h.columnId].map(id => h.options.find(opt => opt.id === id)).filter(opt => opt !== undefined)
 					}
 				}
 			})
@@ -276,16 +342,12 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-
-	button {
-		padding: 13px 20px 13px 20px;
-	}
-
 	.modal__content {
-		width: 50vw;
-		margin: 1vw 0;
+		width: 100%;
+		max-width: 600px;
+		margin: 0 auto;
 		padding: 20px;
-		font-weight: lighter;
+		font-weight: normal;
 	}
 
 	.modal__content .line {
@@ -294,49 +356,52 @@ export default {
 
 	.modal__content .row {
 		float: right;
-		width: 50vw;
+		width: 100%;
 	}
 
 	.modal__content .scrollable {
 		overflow-y: auto;
-		height: 60vh;
-		margin-bottom: 10px;
+		max-height: 60vh;
+		margin-bottom: 20px;
+		padding-right: 8px;
 	}
 
 	.modal__content h1 {
-		font-size: 2em;
-		padding-bottom: 8px;
+		font-size: 1.5em;
+		font-weight: 600;
+		padding-bottom: 12px;
+		margin-bottom: 16px;
+		border-bottom: 1px solid var(--color-border);
 	}
 
 	.modal__content h2 {
-		border-bottom: 1px gray solid;
-		margin-right: 5vw;
+		border-bottom: 1px solid var(--color-border);
+		margin-top: 24px;
+		margin-bottom: 16px;
+		padding-bottom: 8px;
+		font-weight: 600;
 	}
 
 	.modal__content h3 {
-		margin-bottom: 0;
+		margin-bottom: 8px;
+		margin-top: 16px;
+		font-weight: 500;
 	}
 
 	.modal__content .hint {
 		margin-bottom: 10px;
-		margin-top: 3px;
+		margin-top: 4px;
+		color: var(--color-text-lighter);
+		font-size: 0.9em;
 	}
 
-	.modal__content textarea {
-		width: fit-content;
-		min-width: 55%;
-		margin-left: 3px;
+	.modal__content .field {
+		margin-bottom: 16px;
 	}
 
-	.modal__content input {
-		width: fit-content;
-		min-width: 55%;
-	}
-
-	.modal__content input[type='checkbox'] {
-		min-height: auto;
-		margin-top: 15px;
-		margin-left: 5px;
+	.modal__content :deep(.widthfitcontent) {
+		width: 100%;
+		max-width: 400px;
 	}
 
 	.wrapper {
@@ -352,11 +417,19 @@ export default {
 		display: none;
 	}
 
+	.modal__actions {
+		display: flex;
+		gap: 12px;
+		justify-content: flex-end;
+		margin-top: 24px;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-border);
+	}
+
 	@media screen and (max-width:700px) {
-
 		.modal__content {
-			width: 90vw;
+			width: 100%;
+			max-width: 90vw;
 		}
-
 	}
 </style>

@@ -35,11 +35,18 @@
 
 <script>
 import DataTable from '../../shared/DataTable.vue'
+import { useHealthStore } from '../../store/index.js'
 
 export default {
 	name: 'SmokingTable',
 	components: {
 		DataTable,
+	},
+	setup() {
+		const store = useHealthStore()
+		return {
+			store,
+		}
 	},
 	props: {
 		data: {

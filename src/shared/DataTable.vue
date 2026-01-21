@@ -133,10 +133,15 @@
 							/>
 						</div>
 						<div class="inlineButtons">
-							<button
-								class="icon-delete"
+							<NcButton
+								type="tertiary"
 								@click="deleteItem(i)"
-							/>
+							>
+								<template #default-icon>
+									<span class="icon-delete"></span>
+								</template>
+								{{ t('health-connect', 'Delete', {}) }}
+							</NcButton>
 						</div>
 					</td>
 				</tr>
@@ -145,16 +150,14 @@
 		<div v-if="!loading && data.length - datasets.length > 0" class="gray">
 			{{ n('health-connect', '%n item is hidden, because it is out of the chosen time range.', '%n items are hidden, because they are out of the chosen time range.', data.length - datasets.length, {}) }}
 		</div>
-		<JsonCSV
+		<NcButton
 			v-if="getExportData.length > 0"
-			:data="getExportData"
-			:labels="getExportLabels"
-			:name="entityName + '.csv'"
+			type="secondary"
+			class="export"
+			@click="exportToCSV"
 		>
-			<button class="export">
-				{{ t('health-connect', 'Download (CSV)', {}) }}
-			</button>
-		</JsonCSV>
+			{{ t('health-connect', 'Download (CSV)', {}) }}
+		</NcButton>
 		<NcEmptyContent
 			v-if="!datasets || data.length === 0 && !loading"
 			:title="t('health-connect', 'No data yet')"
@@ -180,9 +183,8 @@
 import { useHealthStore } from '../store/index.js'
 import { storeToRefs } from 'pinia'
 import ModalItem from './ModalItem.vue'
-import { NcEmptyContent } from '@nextcloud/vue'
+import { NcEmptyContent, NcButton } from '@nextcloud/vue'
 import moment from '@nextcloud/moment'
-import JsonCSV from 'vue-json-csv'
 import TableLarge from 'vue-material-design-icons/TableLarge.vue'
 
 export default {
@@ -198,7 +200,7 @@ export default {
 	components: {
 		ModalItem,
 		NcEmptyContent,
-		JsonCSV,
+		NcButton,
 		TableLarge,
 	},
 	props: {
@@ -352,6 +354,46 @@ export default {
 				this.$emit('selectItem', item)
 			}
 		},
+		exportToCSV() {
+			if (!this.getExportData || this.getExportData.length === 0) {
+				return
+			}
+
+			// Create CSV header from labels
+			const headers = Object.keys(this.getExportLabels).map(key => this.getExportLabels[key])
+			const csvRows = [headers.join(',')]
+
+			// Create CSV rows from data
+			this.getExportData.forEach(row => {
+				const values = Object.keys(this.getExportLabels).map(key => {
+					const value = row[key]
+					// Escape commas and quotes in values
+					if (value === null || value === undefined) {
+						return ''
+					}
+					const stringValue = String(value)
+					if (stringValue.includes(',') || stringValue.includes('"') || stringValue.includes('\n')) {
+						return `"${stringValue.replace(/"/g, '""')}"`
+					}
+					return stringValue
+				})
+				csvRows.push(values.join(','))
+			})
+
+			// Create CSV content
+			const csvContent = csvRows.join('\n')
+
+			// Create blob and download
+			const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+			const link = document.createElement('a')
+			const url = URL.createObjectURL(blob)
+			link.setAttribute('href', url)
+			link.setAttribute('download', `${this.entityName}.csv`)
+			link.style.visibility = 'hidden'
+			document.body.appendChild(link)
+			link.click()
+			document.body.removeChild(link)
+		},
 	},
 }
 </script>
@@ -369,7 +411,7 @@ export default {
 
 	table {
 		width: 97%;
-		color: #2b2b2bd1;
+		color: var(--color-main-text);
 		margin-bottom: 5px;
 	}
 
@@ -387,7 +429,7 @@ export default {
 	}
 
 	th {
-		border-bottom: 2px solid gray;
+		border-bottom: 2px solid var(--color-border);
 		font-weight: bold;
 		font-size: 0.92em;
 		text-align: right;
@@ -395,11 +437,11 @@ export default {
 	}
 
 	tr:nth-child(even) {
-		// background-color: #c5c5c585;
+		// background-color: var(--color-background-dark);
 	}
 
 	tr:hover {
-		background: #80808063;
+		background: var(--color-background-hover);
 		opacity: 1;
 	}
 
@@ -444,7 +486,7 @@ export default {
 		}
 
 		td:first-child {
-			border-top: gray 10px solid;
+			border-top: 10px solid var(--color-border);
 		}
 
 		td {

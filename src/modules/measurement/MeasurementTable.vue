@@ -36,11 +36,18 @@
 <script>
 import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
+import { useHealthStore } from '../../store/index.js'
 
 export default {
 	name: 'MeasurementTable',
 	components: {
 		DataTable,
+	},
+	setup() {
+		const store = useHealthStore()
+		return {
+			store,
+		}
 	},
 	props: {
 		data: {
@@ -103,7 +110,7 @@ export default {
 					// unter 90 ist dramatisch
 					style(value) {
 						if (value < 90) {
-							return 'color: darkred; font-weight: bolder;'
+							return 'color: var(--color-error); font-weight: bolder;'
 						} else {
 							return ''
 						}
@@ -119,7 +126,7 @@ export default {
 					// 80-120 ist normal
 					style(value) {
 						if (value < 80 || value > 120) {
-							return 'color: darkred; font-weight: bolder;'
+							return 'color: var(--color-error); font-weight: bolder;'
 						} else {
 							return ''
 						}
@@ -138,7 +145,7 @@ export default {
 					],
 					style(value) {
 						if (value === 3) {
-							return 'color: darkred; font-weight: bolder;'
+							return 'color: var(--color-error); font-weight: bolder;'
 						} else {
 							return ''
 						}
@@ -157,7 +164,7 @@ export default {
 					],
 					style(value) {
 						if (value === 3) {
-							return 'color: darkred; font-weight: bolder;'
+							return 'color: var(--color-error); font-weight: bolder;'
 						} else {
 							return ''
 						}
@@ -176,7 +183,7 @@ export default {
 					],
 					style(value) {
 						if (value === 3) {
-							return 'color: darkred; font-weight: bolder;'
+							return 'color: var(--color-error); font-weight: bolder;'
 						} else {
 							return ''
 						}

@@ -56,9 +56,19 @@ export default {
 		ActivitiesChart,
 		ActivitiesTable,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, activitiesDatasets, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			activitiesDatasets,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'activitiesDatasets', 'loading']),
-		...mapGetters(['person']),
 		activitiesData() {
 			return !this.activitiesDatasets
 				? null

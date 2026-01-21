@@ -69,9 +69,21 @@ export default {
 		MedicationPlanTable,
 		MedicationTable,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, medicationPlanDatasets, medicationDatasets, selectedMedicationPlan, loading, person } = storeToRefs(store)
+		
+		return {
+			activeModule,
+			showSidebar,
+			medicationPlanDatasets,
+			medicationDatasets,
+			selectedMedicationPlan,
+			loading,
+			person,
+		}
+	},
 	computed: {
-		...mapState(['activeModule', 'showSidebar', 'medicationPlanDatasets', 'medicationDatasets', 'selectedMedicationPlan', 'loading']),
-		...mapGetters(['person']),
 		medicationData() {
 			return !this.medicationDatasets
 					 ? null

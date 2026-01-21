@@ -130,13 +130,20 @@
 			</h4>
 		</li>
 		<div class="textarea-sidebar">
-			<textarea ref="weightTargetBounty" :value="person.weightTargetBounty" :placeholder="t('health-connect', 'Add some bounty to motivate yourself, if you like to.', {})" />
+			<NcTextField
+				ref="weightTargetBounty"
+				:value="person.weightTargetBounty"
+				:placeholder="t('health-connect', 'Add some bounty to motivate yourself, if you like to.', {})"
+				type="textarea"
+				:rows="4"
+			/>
 		</div>
-		<button
+		<NcButton
+			type="primary"
 			@click="updateWeightTargetBounty"
 		>
 			{{ t('health-connect', 'Save bounty', {}) }}
-		</button>
+		</NcButton>
 	</ul>
 </template>
 
@@ -152,9 +159,16 @@ export default {
 		NcActionInput,
 		NcActionCheckbox,
 	},
-	computed: {
-		...mapState(['activeModule', 'showSidebar']),
-		...mapGetters(['person']),
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, person } = storeToRefs(store)
+		
+		return {
+			store,
+			activeModule,
+			showSidebar,
+			person,
+		}
 	},
 	methods: {
 		updateWeightUnit(e) {
@@ -170,8 +184,48 @@ export default {
 			this.store.setValue({ key: 'weightMeasurementName', value: e.target[1].value })
 		},
 		updateWeightTargetBounty() {
-			this.store.setValue({ key: 'weightTargetBounty', value: this.$refs.weightTargetBounty.value })
+			this.store.setValue({ key: 'weightTargetBounty', value: this.$refs.weightTargetBounty.$el.querySelector('textarea')?.value || this.$refs.weightTargetBounty.value })
 		},
 	},
 }
 </script>
+<style lang="scss" scoped>
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+		padding: 0;
+	}
+
+	li h3 {
+		margin-top: 20px;
+		margin-bottom: 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid var(--color-border);
+		font-weight: 600;
+	}
+
+	li h4 {
+		margin-top: 16px;
+		margin-bottom: 8px;
+		font-weight: 500;
+	}
+
+	.textarea-sidebar {
+		margin: 8px 0;
+		padding-right: 14px;
+	}
+
+	.toggable {
+		cursor: pointer;
+		user-select: none;
+	}
+
+	.toggable:hover {
+		opacity: 0.8;
+	}
+</style>

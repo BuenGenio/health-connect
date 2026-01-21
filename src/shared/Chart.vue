@@ -70,13 +70,13 @@
 			<ul>
 				<NcActionCheckbox
 					:checked="axisScaleRelative"
-					@change="axisScaleRelative = $event.target.checked"
+					@update:checked="axisScaleRelative = $event"
 				>
 					{{ t('health-connect', 'Only show relative values on y-axis.') }}
 				</NcActionCheckbox>
 			</ul>
 		</div>
-		<LineChart
+		<Line
 			v-if="data && data.length > 0 && definition && chartType === 'line'"
 			:data="getChartData"
 			:style="chartStyle"
@@ -98,17 +98,45 @@
 </template>
 
 <script>
-import LineChart from './charts/LineChart.js'
+import { Line } from 'vue-chartjs'
+import {
+	Chart as ChartJS,
+	CategoryScale,
+	LinearScale,
+	PointElement,
+	LineElement,
+	BarElement,
+	BarController,
+	Title,
+	Tooltip,
+	Legend,
+	TimeScale,
+} from 'chart.js'
+import 'chartjs-adapter-date-fns'
 import { NcEmptyContent } from '@nextcloud/vue'
 import moment from '@nextcloud/moment'
 import { NcActionCheckbox } from '@nextcloud/vue'
 import ChartLine from 'vue-material-design-icons/ChartLine.vue'
 
+// Register Chart.js components
+ChartJS.register(
+	CategoryScale,
+	LinearScale,
+	PointElement,
+	LineElement,
+	BarElement,
+	BarController,
+	Title,
+	Tooltip,
+	Legend,
+	TimeScale
+)
+
 export default {
 	name: 'Chart',
 	components: {
 		ChartLine,
-		LineChart,
+		Line,
 		NcEmptyContent,
 		NcActionCheckbox,
 	},
@@ -147,30 +175,88 @@ export default {
 	computed: {
 		getOptions() {
 			if (!this.options) {
-				return []
+				return {}
 			}
-			const optionsArray = this.options
-			const AllYAxes = optionsArray.scales.yAxes.slice()
-			optionsArray.scales.yAxes = []
-			const axesIds = {}
-			this.getChartData.datasets.forEach(item => {
-				if ('yAxisID' in item) {
-					axesIds[item.yAxisID] = true
+			// Convert Chart.js v2/v3 format (scales.xAxes/yAxes arrays) to v4 format
+			const options = JSON.parse(JSON.stringify(this.options)) // Deep clone
+			
+			if (options.scales) {
+				// Convert xAxes array to v4 format (scales.x)
+				if (options.scales.xAxes && Array.isArray(options.scales.xAxes) && options.scales.xAxes.length > 0) {
+					const xAxis = { ...options.scales.xAxes[0] }
+					// Convert gridLines to grid in v4
+					if (xAxis.gridLines) {
+						xAxis.grid = xAxis.gridLines
+						delete xAxis.gridLines
+					}
+					// Convert time config for Chart.js v4
+					if (xAxis.type === 'time' && xAxis.time) {
+						// Chart.js v4 uses adapters config
+						if (!xAxis.adapters) {
+							xAxis.adapters = {}
+						}
+						// Preserve time config
+						xAxis.time = { ...xAxis.time }
+					}
+					options.scales.x = xAxis
+					delete options.scales.xAxes
 				}
-			})
-			// console.debug('axesIds', axesIds)
-			AllYAxes.forEach((axes, i) => {
-				if (axes.id in axesIds && axesIds[axes.id]) {
-					if (!AllYAxes[i].ticks) { AllYAxes[i].ticks = {} }
-					AllYAxes[i].ticks.beginAtZero = !this.axisScaleRelative
-					optionsArray.scales.yAxes.push(AllYAxes[i])
+				
+				// Convert yAxes array to v4 format
+				if (options.scales.yAxes && Array.isArray(options.scales.yAxes)) {
+					const axesIds = {}
+					this.getChartData.datasets.forEach(item => {
+						if ('yAxisID' in item) {
+							axesIds[item.yAxisID] = true
+						}
+					})
+					
+					// Convert yAxes array to v4 format (scales.y or scales[axisId])
+					options.scales.yAxes.forEach((axis) => {
+						if (axis.id && axesIds[axis.id]) {
+							// Convert axis config
+							const axisConfig = { ...axis }
+							if (!axisConfig.ticks) {
+								axisConfig.ticks = {}
+							}
+							// Chart.js v4: beginAtZero is still supported
+							if (!this.axisScaleRelative) {
+								axisConfig.ticks.beginAtZero = true
+							} else {
+								axisConfig.ticks.beginAtZero = false
+							}
+							
+							// Convert gridLines to grid in v4
+							if (axisConfig.gridLines) {
+								axisConfig.grid = axisConfig.gridLines
+								delete axisConfig.gridLines
+							}
+							
+							// In v4, axes are defined directly on scales with their id as key
+							options.scales[axis.id] = axisConfig
+						}
+					})
+					
+					// Remove old yAxes array
+					delete options.scales.yAxes
+				} else if (options.scales.y) {
+					// Already in v4 format, just update beginAtZero
+					if (!options.scales.y.ticks) {
+						options.scales.y.ticks = {}
+					}
+					if (!this.axisScaleRelative) {
+						options.scales.y.ticks.beginAtZero = true
+					} else {
+						options.scales.y.ticks.beginAtZero = false
+					}
 				}
-			})
-			return Object.assign({}, optionsArray)
+			}
+			
+			return options
 		},
 		getChartData() {
 			if (!this.definition || !this.data) {
-				return []
+				return { datasets: [] }
 			}
 
 			const data = {}
@@ -181,18 +267,24 @@ export default {
 					}
 
 					if (def.valueId === 'static' && d[def.timeId] && this.isInTimeRange(d[def.timeId]) && def.show) {
+						// Convert moment to Date for Chart.js v4 with date-fns adapter
+						const timeValue = moment(d[def.timeId]).toDate()
 						data[def.columnId].push({
-							t: moment(d[def.timeId]),
-							y: def.getValueY,
+							t: timeValue,
+							y: typeof def.getValueY === 'function' ? def.getValueY() : def.getValueY,
 						})
 					} else if (def.valueId === 'calculate' && d[def.timeId] && this.isInTimeRange(d[def.timeId]) && def.show) {
+						// Convert moment to Date for Chart.js v4 with date-fns adapter
+						const timeValue = moment(d[def.timeId]).toDate()
 						data[def.columnId].push({
-							t: moment(d[def.timeId]),
+							t: timeValue,
 							y: def.getValueY(d),
 						})
 					} else if (def.valueId !== 'calculate' && def.valueId !== 'static' && d[def.timeId] && !Number.isNaN(d[def.valueId]) && this.isInTimeRange(d[def.timeId]) && def.show) {
+						// Convert moment to Date for Chart.js v4 with date-fns adapter
+						const timeValue = moment(d[def.timeId]).toDate()
 						data[def.columnId].push({
-							t: moment(d[def.timeId]),
+							t: timeValue,
 							y: def.getValueY(d[def.valueId]),
 						})
 					}
@@ -269,8 +361,11 @@ export default {
 		},
 	},
 	watch: {
-		options() {
-			console.debug('options changed')
+		options: {
+			handler() {
+				// Options changed - chart will reactively update
+			},
+			deep: true,
 		},
 	},
 	methods: {
