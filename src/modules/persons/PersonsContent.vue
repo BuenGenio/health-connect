@@ -23,19 +23,19 @@
 	<div class="inner-content">
 		<div class="row first-row">
 			<div class="col-4">
-				<h2>{{ t('health', 'Welcome {name} to your health center', {name: person.name}) }}</h2>
+				<h2>{{ t('health-connect', 'Welcome {name} to your health center', {name: person.name}) }}</h2>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col-4">
 				<p>
-					{{ t('health', 'You can start here with giving you yourself a personal mission. Maybe you have a special target, a medical specification or a bet with your friends or partner. It could help you to describe it here. Giving yourself a bounty if you reach the targets or think about an emergency plan, if things getting worse is also a good idea …') }}
+					{{ t('health-connect', 'You can start here with giving you yourself a personal mission. Maybe you have a special target, a medical specification or a bet with your friends or partner. It could help you to describe it here. Giving yourself a bounty if you reach the targets or think about an emergency plan, if things getting worse is also a good idea …') }}
 				</p>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col-4">
-				<h3>{{ t('health', 'Mission') }}</h3>
+				<h3>{{ t('health-connect', 'Mission') }}</h3>
 				<TextEditor :text.sync="motivation" height="small" />
 			</div>
 		</div>
@@ -43,9 +43,10 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
 import moment from '@nextcloud/moment'
-import TextEditor from '../../shared/TextEditor'
+import TextEditor from '../../shared/TextEditor.vue'
 import debounce from 'debounce'
 
 export default {
@@ -84,7 +85,7 @@ export default {
 	methods: {
 		debounceUpdateMotivation: debounce(function() {
 			if (this.motivation !== this.person.personalMission) {
-				this.$store.dispatch('setValue', { key: 'personalMission', value: this.motivation })
+				this.store.setValue({ key: 'personalMission', value: this.motivation })
 			}
 		}, 1000),
 	},

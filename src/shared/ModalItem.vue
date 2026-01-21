@@ -42,15 +42,15 @@
 			:class="{[icon]: icon !== null}"
 			@click="showModal = true"
 		>
-			{{ icon === null ? t('health', 'Add new {eName}', {eName: entityName}) : '' }}
+			{{ icon === null ? t('health-connect', 'Add new {eName}', {eName: entityName}) : '' }}
 		</button>
 		<NcModal v-if="showModal" title="add item" @close="showModal = false">
 			<div class="modal__content">
 				<h1 v-if="inputMode === 'add'">
-					{{ t('health', 'Add new {entityName}', { entityName: entityName }) }}
+					{{ t('health-connect', 'Add new {entityName}', { entityName: entityName }) }}
 				</h1>
 				<h1 v-if="inputMode === 'edit'">
-					{{ t('health', 'Edit {entityName}', { entityName: entityName }) }}
+					{{ t('health-connect', 'Edit {entityName}', { entityName: entityName }) }}
 				</h1>
 				<div class="scrollable">
 					<div
@@ -80,7 +80,7 @@
 							>
 						</div>
 						<div v-else-if="h.type === 'select'" class="wrapper">
-							<NcMultiselect
+							<NcSelectTags
 								v-model="values[h.columnId]"
 								:options="h.options"
 								track-by="id"
@@ -88,7 +88,7 @@
 							/>
 						</div>
 						<div v-else-if="h.type === 'multiselect'" class="wrapper">
-							<NcMultiselect
+							<NcSelectTags
 								v-model="values[h.columnId]"
 								:options="h.options"
 								:multiple="true"
@@ -126,7 +126,7 @@
 							>
 						</div>
 						<div v-else-if="h.type === 'calculate'">
-							{{ t('health', 'Will be calculated', {}) }}
+							{{ t('health-connect', 'Will be calculated', {}) }}
 						</div>
 					</div>
 				</div>
@@ -134,12 +134,12 @@
 					class="primary"
 					@click="sendData"
 				>
-					{{ t('health', 'Send {eName}', {eName: entityName}) }}
+					{{ t('health-connect', 'Send {eName}', {eName: entityName}) }}
 				</button>
 				<button
 					@click="closeModal"
 				>
-					{{ t('health', 'Cancel', {}) }}
+					{{ t('health-connect', 'Cancel', {}) }}
 				</button>
 			</div>
 		</NcModal>
@@ -147,15 +147,14 @@
 </template>
 
 <script>
-import NcModal from '@nextcloud/vue/dist/Components/NcModal'
-import NcMultiselect from '@nextcloud/vue/dist/Components/NcMultiselect'
+import { NcModal, NcSelectTags } from '@nextcloud/vue'
 import moment from '@nextcloud/moment'
 
 export default {
 	name: 'ModalItem',
 	components: {
 		NcModal,
-		NcMultiselect,
+		NcSelectTags,
 	},
 	props: {
 		header: {
@@ -164,7 +163,7 @@ export default {
 		},
 		entityName: {
 			type: String,
-			default: t('health', 'Item', {}),
+			default: t('health-connect', 'Item', {}),
 		},
 		itemData: {
 			type: Object,

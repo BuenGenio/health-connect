@@ -21,7 +21,7 @@
  *
  */
 
-namespace OCA\Health\Db;
+namespace OCA\HealthConnect\Db;
 
 use \JsonSerializable;
 use DateTime;

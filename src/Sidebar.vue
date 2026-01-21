@@ -3,12 +3,12 @@
 		v-show="showSidebar"
 		v-if="person && !loading && canManage"
 		:title="person.name"
-		:subtitle="t('health', 'Created at {creationTime}', { creationTime: formatMyDate(person.insertTime) })"
-		@close="$store.commit('showSidebar', false)"
+		:subtitle="t('health-connect', 'Created at {creationTime}', { creationTime: formatMyDate(person.insertTime) })"
+		@close="store.showSidebar = false"
 	>
 		<NcAppSidebarTab
 			id="person"
-			:name="t('health', 'Person')"
+			:name="t('health-connect', 'Person')"
 			icon="icon-user"
 			:order="0"
 		>
@@ -16,7 +16,7 @@
 		</NcAppSidebarTab>
 		<NcAppSidebarTab
 			id="sharing"
-			:name="t('health', 'Share')"
+			:name="t('health-connect', 'Share')"
 			icon="icon-share"
 			:order="0.5"
 		>
@@ -25,7 +25,7 @@
 		<NcAppSidebarTab
 			v-if="person.enabledModuleWeight"
 			id="weight"
-			:name="t('health', 'Weight')"
+			:name="t('health-connect', 'Weight')"
 			icon="icon-quota"
 			:order="1"
 		>
@@ -34,7 +34,7 @@
 		<NcAppSidebarTab
 			v-if="person.enabledModuleFeeling"
 			id="feeling"
-			:name="t('health', 'Feeling')"
+			:name="t('health-connect', 'Feeling')"
 			icon="icon-category-monitoring"
 			:order="2"
 		>
@@ -43,7 +43,7 @@
 		<NcAppSidebarTab
 			v-if="person.enabledModuleMeasurement"
 			id="measurement"
-			:name="t('health', 'Measurement')"
+			:name="t('health-connect', 'Measurement')"
 			icon="icon-home"
 			:order="3"
 		>
@@ -52,7 +52,7 @@
 		<NcAppSidebarTab
 			v-if="person.enabledModuleSleep"
 			id="sleep"
-			:name="t('health', 'Sleep')"
+			:name="t('health-connect', 'Sleep')"
 			icon="icon-download"
 			:order="4"
 		>
@@ -61,7 +61,7 @@
 		<NcAppSidebarTab
 			v-if="person.enabledModuleSmoking"
 			id="smoking"
-			:name="t('health', 'Smoking')"
+			:name="t('health-connect', 'Smoking')"
 			icon="icon-address"
 			:order="5"
 		>
@@ -70,7 +70,7 @@
 		<NcAppSidebarTab
 			v-if="person.enabledModuleActivities"
 			id="activities"
-			:name="t('health', 'Activities')"
+			:name="t('health-connect', 'Activities')"
 			icon="icon-upload"
 			:order="6"
 		>
@@ -89,7 +89,8 @@ import SmokingSidebar from './modules/smoking/SmokingSidebar.vue'
 import ActivitiesSidebar from './modules/activities/ActivitiesSidebar.vue'
 import SharingSidebar from './modules/persons/SharingSidebar.vue'
 import FeelingSidebar from './modules/feeling/FeelingSidebar.vue'
-import { mapGetters, mapState } from 'vuex'
+import { useHealthStore } from './store/index.js'
+import { storeToRefs } from 'pinia'
 import moment from '@nextcloud/moment'
 
 export default {
@@ -111,9 +112,20 @@ export default {
 			default: false,
 		},
 	},
-	computed: {
-		...mapState(['activePersonId', 'activeModule', 'showSidebar', 'persons', 'initialLoading']),
-		...mapGetters(['person', 'canManage']),
+	setup() {
+		const store = useHealthStore()
+		const { activePersonId, activeModule, showSidebar, persons, initialLoading, person, canManage } = storeToRefs(store)
+		
+		return {
+			store,
+			activePersonId,
+			activeModule,
+			showSidebar,
+			persons,
+			initialLoading,
+			person,
+			canManage,
+		}
 	},
 	methods: {
 		formatMyDate(v) {

@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'sleep dataset')"
+			:entity-name="t('health-connect', 'sleep dataset')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
 
 export default {
@@ -56,7 +56,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Asleep'),
+					name: t('health-connect', 'Asleep'),
 					columnId: 'asleep',
 					type: 'datetime',
 					show: true,
@@ -65,7 +65,7 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Wakeup'),
+					name: t('health-connect', 'Wakeup'),
 					columnId: 'wakeup',
 					type: 'datetime',
 					show: true,
@@ -74,7 +74,7 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Duration'),
+					name: t('health-connect', 'Duration'),
 					columnId: 'duration',
 					type: 'calculate',
 					show: true,
@@ -98,19 +98,19 @@ export default {
 								if (text !== '') {
 									text = text + ' '
 								}
-								text = text + n('health', '%nd', '%nd', duration._data.days)
+								text = text + n('health-connect', '%nd', '%nd', duration._data.days)
 							}
 							if (duration._data.hours > 0) {
 								if (text !== '') {
 									text = text + ' '
 								}
-								text = text + n('health', '%nh', '%nh', duration._data.hours)
+								text = text + n('health-connect', '%nh', '%nh', duration._data.hours)
 							}
 							if (duration._data.minutes > 0) {
 								if (text !== '') {
 									text = text + ' '
 								}
-								text = text + n('health', '%nmin', '%nmin', duration._data.minutes)
+								text = text + n('health-connect', '%nmin', '%nmin', duration._data.minutes)
 							}
 							return text
 						} else {
@@ -120,36 +120,36 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Quality'),
+					name: t('health-connect', 'Quality'),
 					columnId: 'quality',
 					type: 'select',
 					show: this.person.sleepColumnQuality,
 					options: [
-						{ id: 0, label: t('health', 'Perfect', {}) },
-						{ id: 1, label: t('health', 'Fine', {}) },
-						{ id: 2, label: t('health', 'Okay', {}) },
-						{ id: 3, label: t('health', 'Low', {}) },
-						{ id: 4, label: t('health', 'Very low', {}) },
+						{ id: 0, label: t('health-connect', 'Perfect', {}) },
+						{ id: 1, label: t('health-connect', 'Fine', {}) },
+						{ id: 2, label: t('health-connect', 'Okay', {}) },
+						{ id: 3, label: t('health-connect', 'Low', {}) },
+						{ id: 4, label: t('health-connect', 'Very low', {}) },
 					],
 				},
 				{
-					name: t('health', 'Counted wakeups'),
+					name: t('health-connect', 'Counted wakeups'),
 					columnId: 'countedWakeups',
 					type: 'number',
 					show: this.person.sleepColumnWakeups,
 				},
 				{
-					name: t('health', 'Duration wakeups (minutes)'),
+					name: t('health-connect', 'Duration wakeups (minutes)'),
 					columnId: 'durationWakeups',
 					type: 'number',
 					show: this.person.sleepColumnWakeups,
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
-					placeholder: t('health', 'Give some comment, if you want...', {}),
+					placeholder: t('health-connect', 'Give some comment, if you want...', {}),
 					maxlength: 1000,
 				},
 			]
@@ -158,15 +158,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('sleepDatasetsAppend', item)
+			this.store.sleepDatasetsAppend(item)
 		},
 		updateItem(item) {
 			// console.debug('update item', item)
-			this.$store.dispatch('sleepDatasetsUpdate', item)
+			this.store.sleepDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('sleepDatasetsDelete', item)
+			this.store.sleepDatasetsDelete(item)
 		},
 	},
 }

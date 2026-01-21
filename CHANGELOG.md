@@ -1,6 +1,30 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.3.0 - 2025-01-XX
+### Added
+- Support for Nextcloud 28, 29, 30, 31, and 32 (last 5 versions)
+- Vue 3 and Pinia migration foundation (see VUE3_MIGRATION.md for details)
+
+### Changed
+- Updated `appinfo/info.xml` to support Nextcloud 28-32
+- Updated PHP platform requirement to 8.3 (supports 8.1-8.4)
+- Updated npm dependencies to Vue 3 compatible versions:
+  - `@nextcloud/vue`: 7.0.0 → 9.0.0
+  - `vue`: 2.7.13 → 3.4.0
+  - `chart.js`: 2.9.4 → 4.4.0
+  - `vue-chartjs`: 3.5.1 → 5.3.0
+  - Replaced `vuex` with `pinia` for state management
+- Migrated core files to Vue 3:
+  - `src/main.js` - Updated to Vue 3 createApp
+  - `src/store/index.js` - New Pinia store (replaces Vuex)
+  - `src/App.vue` - Updated to use Pinia
+
+### Migration Notes
+- **IMPORTANT**: All Vue components (44 files) still need to be migrated from Vuex to Pinia
+- See `VUE3_MIGRATION.md` for detailed migration guide
+- The old Vuex store (`src/store/store.js`) is kept for reference during migration
+
 ## 2.2.2 - 2023-12-13
 ### Added
 - Unfortunately this is not a big upgrade as the version number indicates. This is just needed to overwrite a fuzzy version number on the appstore.

@@ -23,14 +23,14 @@
 
 import Vue from 'vue'
 import Vuex from 'vuex'
-import { WeightApi } from './WeightApi'
-import { PersonApi } from './PersonApi'
-import { MeasurementApi } from './MeasurementApi'
-import { FeelingApi } from './FeelingApi'
-import { SleepApi } from './SleepApi'
-import { SmokingApi } from './SmokingApi'
-import { ActivitiesApi } from './ActivitiesApi'
-import { MedicationApi } from './MedicationApi'
+import { WeightApi } from './WeightApi.vue'
+import { PersonApi } from './PersonApi.vue'
+import { MeasurementApi } from './MeasurementApi.vue'
+import { FeelingApi } from './FeelingApi.vue'
+import { SleepApi } from './SleepApi.vue'
+import { SmokingApi } from './SmokingApi.vue'
+import { ActivitiesApi } from './ActivitiesApi.vue'
+import { MedicationApi } from './MedicationApi.vue'
 import { showSuccess } from '@nextcloud/dialogs'
 
 Vue.use(Vuex)
@@ -403,7 +403,7 @@ export default new Vuex.Store({
 			const o = await personApiClient.updateValue(id, data.key, data.value)
 			// console.debug('return from person api', o)
 			commit('personUpdate', o)
-			showSuccess(t('health', 'Value successfully saved', {}))
+			showSuccess(t('health-connect', 'Value successfully saved', {}))
 		},
 		async addPerson({ state, dispatch, commit }, name) {
 			const p = await personApiClient.addPerson(name)

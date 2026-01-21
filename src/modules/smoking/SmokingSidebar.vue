@@ -22,62 +22,63 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'General settings', {}) }}</h3></li>
-		<li><h4>{{ t('health', 'Price for a cigarette') }}{{ person.currency ? ' [' + person.currency + ']' : '' }}</h4></li>
+		<li><h3>{{ t('health-connect', 'General settings', {}) }}</h3></li>
+		<li><h4>{{ t('health-connect', 'Price for a cigarette') }}{{ person.currency ? ' [' + person.currency + ']' : '' }}</h4></li>
 		<NcActionInput
 			type="number"
 			step="0.1"
 			:value="person.smokingPrice"
 			icon="icon-category-customization"
-			@submit="$store.dispatch('setValue', { key: 'smokingPrice', value: $event.target[1].value })"
+			@submit="store.setValue({ key: 'smokingPrice', value: $event.target[1].value })"
 		/>
-		<li><h4>{{ t('health', 'Starting with how many cigarettes a day') }}</h4></li>
+		<li><h4>{{ t('health-connect', 'Starting with how many cigarettes a day') }}</h4></li>
 		<NcActionInput
 			type="number"
 			:value="person.smokingStartValue"
 			icon="icon-category-customization"
-			@submit="$store.dispatch('setValue', { key: 'smokingStartValue', value: $event.target[1].value })"
+			@submit="store.setValue({ key: 'smokingStartValue', value: $event.target[1].value })"
 		/>
-		<li><h4>{{ t('health', 'Goal cigarettes per day') }}</h4></li>
+		<li><h4>{{ t('health-connect', 'Goal cigarettes per day') }}</h4></li>
 		<NcActionInput
 			type="number"
 			:value="person.smokingGoal"
 			icon="icon-category-customization"
-			@submit="$store.dispatch('setValue', { key: 'smokingGoal', value: $event.target[1].value })"
+			@submit="store.setValue({ key: 'smokingGoal', value: $event.target[1].value })"
 		/>
 
-		<li><h3>{{ t('health', 'Column selection', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Column selection', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.smokingColumnCigarettes"
-			@change="$store.dispatch('setValue', { key: 'smokingColumnCigarettes', value: $event.target.checked })"
+			@change="store.setValue({ key: 'smokingColumnCigarettes', value: $event.target.checked })"
 		>
-			{{ t('health', 'Cigarettes', {}) }}
+			{{ t('health-connect', 'Cigarettes', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.smokingColumnDesireLevel"
-			@change="$store.dispatch('setValue', { key: 'smokingColumnDesireLevel', value: $event.target.checked })"
+			@change="store.setValue({ key: 'smokingColumnDesireLevel', value: $event.target.checked })"
 		>
-			{{ t('health', 'Desire level', {}) }}
+			{{ t('health-connect', 'Desire level', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.smokingColumnSavedMoney"
-			@change="$store.dispatch('setValue', { key: 'smokingColumnSavedMoney', value: $event.target.checked })"
+			@change="store.setValue({ key: 'smokingColumnSavedMoney', value: $event.target.checked })"
 		>
-			{{ t('health', 'Saved money', {}) }}
+			{{ t('health-connect', 'Saved money', {}) }}
 		</NcActionCheckbox>
 		<div v-if="!person.smokingPrice" class="input-hint">
-			{{ t('health', 'Please set a price to calculate saved money.', {}) }}
+			{{ t('health-connect', 'Please set a price to calculate saved money.', {}) }}
 		</div>
 		<div v-if="!person.smokingStartValue" class="input-hint">
-			{{ t('health', 'Please set the number of cigarettes a day you are starting with to calculate saved money.', {}) }}
+			{{ t('health-connect', 'Please set the number of cigarettes a day you are starting with to calculate saved money.', {}) }}
 		</div>
 	</ul>
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
-import NcActionInput from '@nextcloud/vue/dist/Components/NcActionInput'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import { NcActionCheckbox } from '@nextcloud/vue'
+import { NcActionInput } from '@nextcloud/vue'
 
 export default {
 	name: 'SmokingSidebar',

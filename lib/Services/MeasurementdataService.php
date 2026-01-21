@@ -23,12 +23,12 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Services;
+namespace OCA\HealthConnect\Services;
 
 use DateTime;
 use Exception;
-use OCA\Health\Db\Measurementdata;
-use OCA\Health\Db\MeasurementdataMapper;
+use OCA\HealthConnect\Db\Measurementdata;
+use OCA\HealthConnect\Db\MeasurementdataMapper;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Http;
 

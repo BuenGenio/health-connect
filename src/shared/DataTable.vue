@@ -43,16 +43,16 @@
 				name="range"
 			>
 				<option value="week">
-					{{ t('health', 'Last week') }}
+					{{ t('health-connect', 'Last week') }}
 				</option>
 				<option value="month">
-					{{ t('health', 'Last month') }}
+					{{ t('health-connect', 'Last month') }}
 				</option>
 				<option value="year">
-					{{ t('health', 'Last year') }}
+					{{ t('health-connect', 'Last year') }}
 				</option>
 				<option value="all">
-					{{ t('health', 'Show all') }}
+					{{ t('health-connect', 'Show all') }}
 				</option>
 			</select>
 		</div>
@@ -64,7 +64,7 @@
 						{{ h.name }}
 					</th>
 					<th v-if="canEdit">
-						{{ t('health', 'Actions', {}) }}
+						{{ t('health-connect', 'Actions', {}) }}
 					</th>
 				</tr>
 			</thead>
@@ -105,8 +105,8 @@
 							</div>
 							<div v-else-if="h.type === 'boolean' && d[h.columnId]" class="wrapper">
 								{{ 'prefix' in h ? h.prefix : '' }}
-								{{ d[h.columnId] ? ('textTrue' in h) ? h.textTrue : t('health', 'True') : '' }}
-								{{ !d[h.columnId] ? ('textFalse' in h) ? h.textFalse : t('health', 'False') : '' }}
+								{{ d[h.columnId] ? ('textTrue' in h) ? h.textTrue : t('health-connect', 'True') : '' }}
+								{{ !d[h.columnId] ? ('textFalse' in h) ? h.textFalse : t('health-connect', 'False') : '' }}
 								{{ 'suffix' in h ? h.suffix : '' }}
 							</div>
 							<div v-else-if="h.type === 'text' && d[h.columnId]" class="wrapper align-left">
@@ -143,7 +143,7 @@
 			</tbody>
 		</table>
 		<div v-if="!loading && data.length - datasets.length > 0" class="gray">
-			{{ n('health', '%n item is hidden, because it is out of the chosen time range.', '%n items are hidden, because they are out of the chosen time range.', data.length - datasets.length, {}) }}
+			{{ n('health-connect', '%n item is hidden, because it is out of the chosen time range.', '%n items are hidden, because they are out of the chosen time range.', data.length - datasets.length, {}) }}
 		</div>
 		<JsonCSV
 			v-if="getExportData.length > 0"
@@ -152,18 +152,18 @@
 			:name="entityName + '.csv'"
 		>
 			<button class="export">
-				{{ t('health', 'Download (CSV)', {}) }}
+				{{ t('health-connect', 'Download (CSV)', {}) }}
 			</button>
 		</JsonCSV>
 		<NcEmptyContent
 			v-if="!datasets || data.length === 0 && !loading"
-			:title="t('health', 'No data yet')"
+			:title="t('health-connect', 'No data yet')"
 		>
 			<template #icon>
 				<TableLarge />
 			</template>
 			<template v-if="canEdit" #action>
-				{{ t('health', 'Click at the + to add the first data.') }}
+				{{ t('health-connect', 'Click at the + to add the first data.') }}
 				<ModalItem
 					:header="header"
 					:entity-name="entityName"
@@ -177,9 +177,10 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
-import ModalItem from './ModalItem'
-import NcEmptyContent from '@nextcloud/vue/dist/Components/NcEmptyContent'
+import { useHealthStore } from '../store/index.js'
+import { storeToRefs } from 'pinia'
+import ModalItem from './ModalItem.vue'
+import { NcEmptyContent } from '@nextcloud/vue'
 import moment from '@nextcloud/moment'
 import JsonCSV from 'vue-json-csv'
 import TableLarge from 'vue-material-design-icons/TableLarge.vue'
@@ -188,10 +189,10 @@ export default {
 	name: 'DataTable',
 	filters: {
 		formatMyDate(v) {
-			return moment(v) === moment() ? t('health', 'Today') : moment(v).format('ll')
+			return moment(v) === moment() ? t('health-connect', 'Today') : moment(v).format('ll')
 		},
 		formatMyDatetime(v) {
-			return moment(v).format('L') === moment().format('L') ? t('health', 'Today') + ' ' + moment(v).format('LT') : moment(v).format('lll')
+			return moment(v).format('L') === moment().format('L') ? t('health-connect', 'Today') + ' ' + moment(v).format('LT') : moment(v).format('lll')
 		},
 	},
 	components: {
@@ -211,7 +212,7 @@ export default {
 		},
 		entityName: {
 			type: String,
-			default: t('health', 'Item', {}),
+			default: t('health-connect', 'Item', {}),
 		},
 		loading: {
 			type: Boolean,
@@ -228,10 +229,15 @@ export default {
 			selectedItem: null,
 		}
 	},
+	setup() {
+		const store = useHealthStore()
+		const { canEdit } = storeToRefs(store)
+		
+		return {
+			canEdit,
+		}
+	},
 	computed: {
-		...mapGetters([
-			'canEdit',
-		]),
 		datasets() {
 			const d = []
 			// console.debug('try to return', this.data)

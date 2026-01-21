@@ -5,8 +5,8 @@
 		</div>
 		<div v-else>
 			<NcEmptyContent
-				:title="t('health', 'Error')"
-				:description="t('health', 'Could not load editor, text not available.')"
+				:title="t('health-connect', 'Error')"
+				:description="t('health-connect', 'Could not load editor, text not available.')"
 			>
 				<template #icon>
 					<Alert :size="20" />

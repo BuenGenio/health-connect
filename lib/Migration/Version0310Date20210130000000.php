@@ -20,7 +20,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
-namespace OCA\Health\Migration;
+namespace OCA\HealthConnect\Migration;
 
 use Closure;
 use Doctrine\DBAL\Schema\SchemaException;

@@ -23,34 +23,34 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Weight', {}) }}
+			{{ t('health-connect', 'Weight', {}) }}
 		</h2>
 
 		<h3>
-			{{ t('health', 'Body mass index (BMI)') }}
+			{{ t('health-connect', 'Body mass index (BMI)') }}
 		</h3>
 		<div
 			v-if="!loading"
 		>
 			<div v-if="!minWeightDataset || !person.size || !person.age">
-				{{ t('health', 'To calculate your BMI, please set your weight in the table below and your age and height in the person settings.') }}
+				{{ t('health-connect', 'To calculate your BMI, please set your weight in the table below and your age and height in the person settings.') }}
 			</div>
 			<div class="row">
 				<div class="col-1 hide-s">
-					{{ t('health', 'minimum', {}) }}
+					{{ t('health-connect', 'minimum', {}) }}
 					<WeightBmi
 						v-if="minWeightDataset && person.size && person.age"
-						:title="t('health', 'minimum')"
+						:title="t('health-connect', 'minimum')"
 						:date="minWeightDataset ? minWeightDataset.date : null"
 						:weight="minWeightDataset ? minWeightDataset.weight : null"
 						:person="person"
 					/>
 				</div>
 				<div class="col-1" style="font-weight: bold;">
-					{{ t('health', 'actual', {}) }}
+					{{ t('health-connect', 'actual', {}) }}
 					<WeightBmi
 						v-if="minWeightDataset && person.size && person.age"
-						:title="t('health', 'actual')"
+						:title="t('health-connect', 'actual')"
 						:show-base-info="false"
 						:date="lastWeightDataset ? lastWeightDataset.date : null"
 						:weight="lastWeightDataset ? lastWeightDataset.weight : null"
@@ -58,10 +58,10 @@
 					/>
 				</div>
 				<div class="col-1 hide-s">
-					{{ t('health', 'maximum', {}) }}
+					{{ t('health-connect', 'maximum', {}) }}
 					<WeightBmi
 						v-if="minWeightDataset && person.size && person.age"
-						:title="t('health', 'maximum')"
+						:title="t('health-connect', 'maximum')"
 						:show-base-info="false"
 						:date="maxWeightDataset ? maxWeightDataset.date : null"
 						:weight="maxWeightDataset ? maxWeightDataset.weight : null"
@@ -69,11 +69,11 @@
 					/>
 				</div>
 			</div>
-			{{ t('health', 'The calculated value is valid only for adults. Its base are the tables from the WHO.') }}
+			{{ t('health-connect', 'The calculated value is valid only for adults. Its base are the tables from the WHO.') }}
 		</div>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Target', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Target', {}) }}</h3>
 		<div
 			v-if="!loading"
 		>
@@ -97,7 +97,7 @@
 		</div>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Chart', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Chart', {}) }}</h3>
 		<WeightChart
 			v-if="!loading"
 			:person="person"
@@ -105,7 +105,7 @@
 		/>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Data', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Data', {}) }}</h3>
 		<WeightTable
 			v-if="!loading"
 			:data="weightData"
@@ -116,13 +116,14 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import WeightBmi from './WeightBmi'
-import TextResultsLooseWeight from './contentParts/TextResultsLooseWeight'
-import TextResultsGainWeight from './contentParts/TextResultsGainWeight'
-import TextResultsNoData from './contentParts/TextResultsNoData'
-import WeightTable from './WeightTable'
-import WeightChart from './WeightChart'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import WeightBmi from './WeightBmi.vue'
+import TextResultsLooseWeight from './contentParts/TextResultsLooseWeight.vue'
+import TextResultsGainWeight from './contentParts/TextResultsGainWeight.vue'
+import TextResultsNoData from './contentParts/TextResultsNoData.vue'
+import WeightTable from './WeightTable.vue'
+import WeightChart from './WeightChart.vue'
 
 export default {
 	name: 'WeightContent',

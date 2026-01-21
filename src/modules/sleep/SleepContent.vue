@@ -23,10 +23,10 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Sleep', {}) }}
+			{{ t('health-connect', 'Sleep', {}) }}
 		</h2>
 
-		<h3>{{ t('health', 'Chart', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Chart', {}) }}</h3>
 		<SleepChart
 			v-if="!loading"
 			:person="person"
@@ -34,7 +34,7 @@
 		/>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Data', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Data', {}) }}</h3>
 		<SleepTable
 			v-if="!loading"
 			:data="sleepData"
@@ -45,9 +45,10 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import SleepTable from './SleepTable'
-import SleepChart from './SleepChart'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import SleepTable from './SleepTable.vue'
+import SleepChart from './SleepChart.vue'
 
 export default {
 	name: 'SleepContent',

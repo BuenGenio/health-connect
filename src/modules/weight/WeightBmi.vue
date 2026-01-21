@@ -29,10 +29,10 @@
 				</div>
 				{{ status(bmi(person, weight)) }}
 				<div class="info">
-					{{ t('health', 'Weight', {}) }} {{ weight + person.weightUnit }}
+					{{ t('health-connect', 'Weight', {}) }} {{ weight + person.weightUnit }}
 				</div>
 				<div class="info">
-					{{ t('health', 'Date', {}) }} {{ date | formatMyDate }}
+					{{ t('health-connect', 'Date', {}) }} {{ date | formatMyDate }}
 				</div>
 			</div>
 		</div>
@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import MixinBmi from './MixinBmi'
+import MixinBmi from './MixinBmi.js'
 
 export default {
 	name: 'WeightBmi',

@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'Medication plan')"
+			:entity-name="t('health-connect', 'Medication plan')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 
 export default {
 	name: 'MedicationPlanTable',
@@ -56,7 +56,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Date'),
+					name: t('health-connect', 'Date'),
 					columnId: 'date',
 					type: 'date',
 					show: true,
@@ -65,15 +65,15 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
 				},
 				{
-					name: t('health', 'Take over previous medication'),
+					name: t('health-connect', 'Take over previous medication'),
 					columnId: 'takeOver',
-					hint: t('health', 'A new plan will take over the medication from the previous medication plan by default. Uncheck this option to create an empty medication plan.'),
+					hint: t('health-connect', 'A new plan will take over the medication from the previous medication plan by default. Uncheck this option to create an empty medication plan.'),
 					type: 'boolean',
 					default: () => true,
 					show: false,
@@ -85,18 +85,18 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('medicationPlanDatasetsAppend', item)
+			this.store.medicationPlanDatasetsAppend(item)
 		},
 		updateItem(item) {
 			// console.debug('update item', item)
-			this.$store.dispatch('medicationPlanDatasetsUpdate', item)
+			this.store.medicationPlanDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('medicationPlanDatasetsDelete', item)
+			this.store.medicationPlanDatasetsDelete(item)
 		},
 		selectItem(item) {
-			this.$store.dispatch('medicationPlanSelected', item)
+			this.store.medicationPlanSelected(item)
 		},
 	},
 }

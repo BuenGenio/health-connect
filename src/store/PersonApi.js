@@ -27,12 +27,12 @@ import { generateUrl, generateOcsUrl } from '@nextcloud/router'
 export class PersonApi {
 
 	url(url) {
-		url = `/apps/health/persons${url}`
+		url = `/apps/health-connect/persons${url}`
 		return generateUrl(url)
 	}
 
 	load() {
-		return axios.get(generateUrl('/apps/health/persons'))
+		return axios.get(generateUrl('/apps/health-connect/persons'))
 			.then(
 				(response) => {
 					return Promise.resolve(response.data)

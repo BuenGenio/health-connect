@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'feeling dataset')"
+			:entity-name="t('health-connect', 'feeling dataset')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
 
 export default {
@@ -56,7 +56,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Date'),
+					name: t('health-connect', 'Date'),
 					columnId: 'datetime',
 					type: 'datetime',
 					show: true,
@@ -65,113 +65,113 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Mood'),
+					name: t('health-connect', 'Mood'),
 					columnId: 'mood',
 					type: 'select',
 					show: this.person.feelingColumnMood,
 					options: [
-						{ id: 0, label: t('health', 'Fantastic', {}) },
-						{ id: 1, label: t('health', 'Good', {}) },
-						{ id: 2, label: t('health', 'Okay', {}) },
-						{ id: 3, label: t('health', 'Bad', {}) },
-						{ id: 4, label: t('health', 'Horrible', {}) },
+						{ id: 0, label: t('health-connect', 'Fantastic', {}) },
+						{ id: 1, label: t('health-connect', 'Good', {}) },
+						{ id: 2, label: t('health-connect', 'Okay', {}) },
+						{ id: 3, label: t('health-connect', 'Bad', {}) },
+						{ id: 4, label: t('health-connect', 'Horrible', {}) },
 					],
 				},
 				{
-					name: t('health', 'Sadness level'),
+					name: t('health-connect', 'Sadness level'),
 					columnId: 'sadnessLevel',
 					type: 'select',
 					show: this.person.feelingColumnSadnessLevel,
 					options: [
-						{ id: 0, label: t('health', 'None', {}) },
-						{ id: 1, label: t('health', 'Low', {}) },
-						{ id: 2, label: t('health', 'Medium', {}) },
-						{ id: 3, label: t('health', 'High', {}) },
+						{ id: 0, label: t('health-connect', 'None', {}) },
+						{ id: 1, label: t('health-connect', 'Low', {}) },
+						{ id: 2, label: t('health-connect', 'Medium', {}) },
+						{ id: 3, label: t('health-connect', 'High', {}) },
 					],
 				},
 				{
-					name: t('health', 'Symptoms'),
+					name: t('health-connect', 'Symptoms'),
 					columnId: 'symptoms',
 					show: this.person.feelingColumnSymptoms,
 					type: 'multiselect',
 					options: [
-						t('health', 'Fatigue', {}),
-						t('health', 'No Appetite', {}),
-						t('health', 'Overeating', {}),
-						t('health', 'Repeated thoughts (Rumination)', {}),
-						t('health', 'Unmotivated', {}),
-						t('health', 'Irritable', {}),
-						t('health', 'Lack of Concentration', {}),
-						t('health', 'Anxiety', {}),
-						t('health', 'Isolation self from others', {}),
-						t('health', 'Thoughts of death/suicide', {}),
-						t('health', 'Feeling hopeless', {}),
-						t('health', 'Feeling worthless', {}),
-						t('health', 'Indecisive', {}),
+						t('health-connect', 'Fatigue', {}),
+						t('health-connect', 'No Appetite', {}),
+						t('health-connect', 'Overeating', {}),
+						t('health-connect', 'Repeated thoughts (Rumination)', {}),
+						t('health-connect', 'Unmotivated', {}),
+						t('health-connect', 'Irritable', {}),
+						t('health-connect', 'Lack of Concentration', {}),
+						t('health-connect', 'Anxiety', {}),
+						t('health-connect', 'Isolation self from others', {}),
+						t('health-connect', 'Thoughts of death/suicide', {}),
+						t('health-connect', 'Feeling hopeless', {}),
+						t('health-connect', 'Feeling worthless', {}),
+						t('health-connect', 'Indecisive', {}),
 					],
 				},
 				{
-					name: t('health', 'Attacks'),
+					name: t('health-connect', 'Attacks'),
 					columnId: 'attacks',
 					show: this.person.feelingColumnAttacks,
 					type: 'multiselect',
 					options: [
-						t('health', 'Panic attack', {}),
-						t('health', 'Fit of rage', {}),
-						t('health', 'Asthma attack', {}),
+						t('health-connect', 'Panic attack', {}),
+						t('health-connect', 'Fit of rage', {}),
+						t('health-connect', 'Asthma attack', {}),
 					],
 				},
 				{
-					name: t('health', 'Medication'),
+					name: t('health-connect', 'Medication'),
 					columnId: 'medication',
 					type: 'longtext',
 					show: this.person.feelingColumnMedication,
-					placeholder: t('health', 'What medicine did you take?', {}),
+					placeholder: t('health-connect', 'What medicine did you take?', {}),
 				},
 				{
-					name: t('health', 'Pain'),
+					name: t('health-connect', 'Pain'),
 					columnId: 'pain',
 					type: 'select',
 					show: this.person.feelingColumnPain,
 					options: [
-						{ id: 0, label: t('health', 'No pain', {}) },
-						{ id: 1, label: t('health', 'Very Mild', {}) },
-						{ id: 2, label: t('health', 'Discomforting', {}) },
-						{ id: 3, label: t('health', 'Tolerable', {}) },
-						{ id: 4, label: t('health', 'Distressing', {}) },
-						{ id: 5, label: t('health', 'Very Distressing', {}) },
-						{ id: 6, label: t('health', 'Intense', {}) },
-						{ id: 7, label: t('health', 'Very intense', {}) },
-						{ id: 8, label: t('health', 'Utterly Horrible', {}) },
-						{ id: 9, label: t('health', 'Excruciating', {}) },
-						{ id: 10, label: t('health', 'Unimaginable', {}) },
+						{ id: 0, label: t('health-connect', 'No pain', {}) },
+						{ id: 1, label: t('health-connect', 'Very Mild', {}) },
+						{ id: 2, label: t('health-connect', 'Discomforting', {}) },
+						{ id: 3, label: t('health-connect', 'Tolerable', {}) },
+						{ id: 4, label: t('health-connect', 'Distressing', {}) },
+						{ id: 5, label: t('health-connect', 'Very Distressing', {}) },
+						{ id: 6, label: t('health-connect', 'Intense', {}) },
+						{ id: 7, label: t('health-connect', 'Very intense', {}) },
+						{ id: 8, label: t('health-connect', 'Utterly Horrible', {}) },
+						{ id: 9, label: t('health-connect', 'Excruciating', {}) },
+						{ id: 10, label: t('health-connect', 'Unimaginable', {}) },
 					],
 				},
 				{
-					name: t('health', 'Energy'),
+					name: t('health-connect', 'Energy'),
 					columnId: 'energy',
 					type: 'select',
 					show: this.person.feelingColumnEnergy,
 					options: [
-						{ id: 0, label: t('health', 'Bedridden', {}) },
-						{ id: 1, label: t('health', 'Very low', {}) },
-						{ id: 2, label: t('health', 'Low', {}) },
-						{ id: 3, label: t('health', 'Somewhat low', {}) },
-						{ id: 4, label: t('health', 'Below normal', {}) },
-						{ id: 5, label: t('health', 'Normal', {}) },
-						{ id: 6, label: t('health', 'Above normal', {}) },
-						{ id: 7, label: t('health', 'Somewhat high', {}) },
-						{ id: 8, label: t('health', 'High', {}) },
-						{ id: 9, label: t('health', 'Very high', {}) },
-						{ id: 10, label: t('health', 'Indescribable', {}) },
+						{ id: 0, label: t('health-connect', 'Bedridden', {}) },
+						{ id: 1, label: t('health-connect', 'Very low', {}) },
+						{ id: 2, label: t('health-connect', 'Low', {}) },
+						{ id: 3, label: t('health-connect', 'Somewhat low', {}) },
+						{ id: 4, label: t('health-connect', 'Below normal', {}) },
+						{ id: 5, label: t('health-connect', 'Normal', {}) },
+						{ id: 6, label: t('health-connect', 'Above normal', {}) },
+						{ id: 7, label: t('health-connect', 'Somewhat high', {}) },
+						{ id: 8, label: t('health-connect', 'High', {}) },
+						{ id: 9, label: t('health-connect', 'Very high', {}) },
+						{ id: 10, label: t('health-connect', 'Indescribable', {}) },
 					],
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
-					placeholder: t('health', 'Give some comment, if you want …', {}),
+					placeholder: t('health-connect', 'Give some comment, if you want …', {}),
 					maxlength: 1000,
 				},
 			]
@@ -180,15 +180,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('feelingDatasetsAppend', item)
+			this.store.feelingDatasetsAppend(item)
 		},
 		updateItem(item) {
 			console.debug('update item', item)
-			this.$store.dispatch('feelingDatasetsUpdate', item)
+			this.store.feelingDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('feelingDatasetsDelete', item)
+			this.store.feelingDatasetsDelete(item)
 		},
 	},
 }

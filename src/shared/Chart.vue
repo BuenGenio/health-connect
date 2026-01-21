@@ -33,16 +33,16 @@
 				name="range"
 			>
 				<option value="week">
-					{{ t('health', 'Last week') }}
+					{{ t('health-connect', 'Last week') }}
 				</option>
 				<option value="month">
-					{{ t('health', 'Last month') }}
+					{{ t('health-connect', 'Last month') }}
 				</option>
 				<option value="year">
-					{{ t('health', 'Last year') }}
+					{{ t('health-connect', 'Last year') }}
 				</option>
 				<option value="all">
-					{{ t('health', 'Show all') }}
+					{{ t('health-connect', 'Show all') }}
 				</option>
 			</select>
 			<select
@@ -52,19 +52,19 @@
 				name="range"
 			>
 				<option value="1hour">
-					{{ t('health', 'Last hour') }}
+					{{ t('health-connect', 'Last hour') }}
 				</option>
 				<option value="4hours">
-					{{ t('health', 'Last 4 hours') }}
+					{{ t('health-connect', 'Last 4 hours') }}
 				</option>
 				<option value="12hours">
-					{{ t('health', 'Last 12 hours') }}
+					{{ t('health-connect', 'Last 12 hours') }}
 				</option>
 				<option value="24hours">
-					{{ t('health', 'Last 24 hours') }}
+					{{ t('health-connect', 'Last 24 hours') }}
 				</option>
 				<option value="48hours">
-					{{ t('health', 'Last 48 hours') }}
+					{{ t('health-connect', 'Last 48 hours') }}
 				</option>
 			</select>
 			<ul>
@@ -72,36 +72,36 @@
 					:checked="axisScaleRelative"
 					@change="axisScaleRelative = $event.target.checked"
 				>
-					{{ t('health', 'Only show relative values on y-axis.') }}
+					{{ t('health-connect', 'Only show relative values on y-axis.') }}
 				</NcActionCheckbox>
 			</ul>
 		</div>
 		<LineChart
 			v-if="data && data.length > 0 && definition && chartType === 'line'"
-			:chart-data="getChartData"
+			:data="getChartData"
 			:style="chartStyle"
 			:options="getOptions"
 		/>
 		<NcEmptyContent
 			v-if="!data || data.length === 0 || !definition"
-			:title="t('health', 'No data for a chart')"
+			:title="t('health-connect', 'No data for a chart')"
 		>
 			<template #icon>
 				<ChartLine />
 			</template>
 			<template #action>
-				{{ t('health', 'More than one dataset is required.') }}<br>
-				<span v-if="data.length > 1">{{ t('health', 'You selected to show only data from: {range}.', {range: range}) }}</span>
+				{{ t('health-connect', 'More than one dataset is required.') }}<br>
+				<span v-if="data.length > 1">{{ t('health-connect', 'You selected to show only data from: {range}.', {range: range}) }}</span>
 			</template>
 		</NcEmptyContent>
 	</div>
 </template>
 
 <script>
-import LineChart from './charts/LineChart'
-import NcEmptyContent from '@nextcloud/vue/dist/Components/NcEmptyContent'
+import LineChart from './charts/LineChart.js'
+import { NcEmptyContent } from '@nextcloud/vue'
 import moment from '@nextcloud/moment'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
+import { NcActionCheckbox } from '@nextcloud/vue'
 import ChartLine from 'vue-material-design-icons/ChartLine.vue'
 
 export default {

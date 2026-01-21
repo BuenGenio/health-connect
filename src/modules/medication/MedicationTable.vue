@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'Medication')"
+			:entity-name="t('health-connect', 'Medication')"
 			:hide-range="true"
 			@addItem="addItem"
 			@updateItem="updateItem"
@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 
 export default {
 	name: 'MedicationTable',
@@ -56,43 +56,43 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Name'),
+					name: t('health-connect', 'Name'),
 					columnId: 'name',
 					type: 'text',
 					show: true,
 				},
 				{
-					name: t('health', 'Identifier'),
+					name: t('health-connect', 'Identifier'),
 					columnId: 'identifier',
 					type: 'text',
 					show: true,
 				},
 				{
-					name: t('health', 'Morning'),
+					name: t('health-connect', 'Morning'),
 					columnId: 'morning',
 					type: 'number',
 					show: true,
 				},
 				{
-					name: t('health', 'Noon'),
+					name: t('health-connect', 'Noon'),
 					columnId: 'noon',
 					type: 'number',
 					show: true,
 				},
 				{
-					name: t('health', 'Evening'),
+					name: t('health-connect', 'Evening'),
 					columnId: 'evening',
 					type: 'number',
 					show: true,
 				},
 				{
-					name: t('health', 'Night'),
+					name: t('health-connect', 'Night'),
 					columnId: 'night',
 					type: 'number',
 					show: true,
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
@@ -103,15 +103,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('medicationDatasetsAppend', item)
+			this.store.medicationDatasetsAppend(item)
 		},
 		updateItem(item) {
 			// console.debug('update item', item)
-			this.$store.dispatch('medicationDatasetsUpdate', item)
+			this.store.medicationDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('medicationDatasetsDelete', item)
+			this.store.medicationDatasetsDelete(item)
 		},
 	},
 }

@@ -23,17 +23,17 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Medication', {}) }}
+			{{ t('health-connect', 'Medication', {}) }}
 		</h2>
 
-		<h3>{{ t('health', 'Medication plans', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Medication plans', {}) }}</h3>
 		<MedicationPlanTable
 			v-if="!loading"
 			:data="medicationPlans"
 			:person="person"
 		/>
 
-		<h3>{{ t('health', 'Medication', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Medication', {}) }}</h3>
 		<MedicationTable
 			v-if="!loading && selectedMedicationPlan !== null"
 			:data="medicationData"
@@ -42,7 +42,7 @@
 
 		<NcEmptyContent
 			v-if="selectedMedicationPlan === null"
-			:title="t('health', 'Select a medication plan')"
+			:title="t('health-connect', 'Select a medication plan')"
 		>
 			<template #icon>
 				<ClipboardOutline />
@@ -54,10 +54,11 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import MedicationPlanTable from './MedicationPlanTable'
-import MedicationTable from './MedicationTable'
-import NcEmptyContent from '@nextcloud/vue/dist/Components/NcEmptyContent'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import MedicationPlanTable from './MedicationPlanTable.vue'
+import MedicationTable from './MedicationTable.vue'
+import { NcEmptyContent } from '@nextcloud/vue'
 import ClipboardOutline from 'vue-material-design-icons/ClipboardOutline.vue'
 
 export default {

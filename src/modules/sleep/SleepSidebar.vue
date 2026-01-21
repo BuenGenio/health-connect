@@ -22,25 +22,26 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'Column selection', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Column selection', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.sleepColumnQuality"
-			@change="$store.dispatch('setValue', { key: 'sleepColumnQuality', value: $event.target.checked })"
+			@change="store.setValue({ key: 'sleepColumnQuality', value: $event.target.checked })"
 		>
-			{{ t('health', 'Quality', {}) }}
+			{{ t('health-connect', 'Quality', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.sleepColumnWakeups"
-			@change="$store.dispatch('setValue', { key: 'sleepColumnWakeups', value: $event.target.checked })"
+			@change="store.setValue({ key: 'sleepColumnWakeups', value: $event.target.checked })"
 		>
-			{{ t('health', 'Wakeups', {}) }}
+			{{ t('health-connect', 'Wakeups', {}) }}
 		</NcActionCheckbox>
 	</ul>
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import { NcActionCheckbox } from '@nextcloud/vue'
 
 export default {
 	name: 'SleepSidebar',

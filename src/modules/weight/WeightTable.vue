@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'weight dataset')"
+			:entity-name="t('health-connect', 'weight dataset')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -34,8 +34,8 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
-import MixinBmi from './MixinBmi'
+import DataTable from '../../shared/DataTable.vue'
+import MixinBmi from './MixinBmi.js'
 
 export default {
 	name: 'WeightTable',
@@ -57,7 +57,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Date'),
+					name: t('health-connect', 'Date'),
 					columnId: 'date',
 					type: 'date',
 					show: true,
@@ -66,14 +66,14 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Weight'),
+					name: t('health-connect', 'Weight'),
 					columnId: 'weight',
 					type: 'number',
 					show: this.person.weightColumnWeight,
 					suffix: this.person.weightUnit ? this.person.weightUnit : '',
 				},
 				{
-					name: t('health', 'BMI'),
+					name: t('health-connect', 'BMI'),
 					columnId: 'bmi',
 					type: 'calculate',
 					calc(dataset) {
@@ -86,41 +86,41 @@ export default {
 					show: this.person.weightColumnBmi,
 				},
 				{
-					name: t('health', 'Bodyfat'),
+					name: t('health-connect', 'Bodyfat'),
 					columnId: 'bodyfat',
 					type: 'number',
 					show: this.person.weightColumnBodyfat,
 					suffix: '%',
 				},
 				{
-					name: 'weightMeasurementName' in this.person && this.person.weightMeasurementName ? this.person.weightMeasurementName : t('health', 'Measurement'),
+					name: 'weightMeasurementName' in this.person && this.person.weightMeasurementName ? this.person.weightMeasurementName : t('health-connect', 'Measurement'),
 					columnId: 'measurement',
 					type: 'number',
 					show: this.person.weightColumnMeasurement,
 				},
 				{
-					name: t('health', 'Waist circumference'),
+					name: t('health-connect', 'Waist circumference'),
 					columnId: 'waistSize',
 					type: 'number',
 					show: this.person.weightColumnWaistSize,
 					suffix: 'cm',
 				},
 				{
-					name: t('health', 'Hip circumference'),
+					name: t('health-connect', 'Hip circumference'),
 					columnId: 'hipSize',
 					type: 'number',
 					show: this.person.weightColumnHipSize,
 					suffix: 'cm',
 				},
 				{
-					name: t('health', 'Muscle part'),
+					name: t('health-connect', 'Muscle part'),
 					columnId: 'musclePart',
 					type: 'number',
 					show: this.person.weightColumnMusclePart,
 					suffix: '%',
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
@@ -131,15 +131,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('rWeightDatasetsAppend', item)
+			this.store.rWeightDatasetsAppend(item)
 		},
 		updateItem(item) {
 			// console.debug('update item', item)
-			this.$store.dispatch('rWeightDatasetsUpdate', item)
+			this.store.rWeightDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('rWeightDatasetsDelete', item)
+			this.store.rWeightDatasetsDelete(item)
 		},
 	},
 }

@@ -23,10 +23,10 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Activities', {}) }}
+			{{ t('health-connect', 'Activities', {}) }}
 		</h2>
 
-		<h3>{{ t('health', 'Chart', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Chart', {}) }}</h3>
 		<ActivitiesChart
 			v-if="!loading"
 			:person="person"
@@ -34,7 +34,7 @@
 		/>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Data', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Data', {}) }}</h3>
 		<ActivitiesTable
 			v-if="!loading"
 			:data="activitiesData"
@@ -45,9 +45,10 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import ActivitiesTable from './ActivitiesTable'
-import ActivitiesChart from './ActivitiesChart'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import ActivitiesTable from './ActivitiesTable.vue'
+import ActivitiesChart from './ActivitiesChart.vue'
 
 export default {
 	name: 'ActivitiesContent',

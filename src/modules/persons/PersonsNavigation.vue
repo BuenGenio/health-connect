@@ -29,85 +29,85 @@
 				:allow-collapse="true"
 				:open="index === 0"
 				:editable="p.permissions['PERMISSION_MANAGE']"
-				:edit-label="t('health', 'Edit name')"
+				:edit-label="t('health-connect', 'Edit name')"
 				:class="(index === activePersonId)?'active-person':''"
 				@update:menuOpen="menuOpenPersonId = index"
 				@update:title="personUpdateName"
-				@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'person')"
+				@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'person')"
 			>
 				<template #icon>
 					<IconPerson :size="20" />
 				</template>
 				<template v-if="p.permissions['PERMISSION_MANAGE']" #actions>
 					<NcActionButton
-						:aria-label="t('health', 'Show details')"
+						:aria-label="t('health-connect', 'Show details')"
 						:close-after-click="true"
 						icon="icon-details"
-						@click="$store.commit('showSidebar', true); $store.dispatch('setActivePerson', index)"
+						@click="store.showSidebar = true; store.setActivePerson(index)"
 					>
-						{{ t('health', 'Show details') }}
+						{{ t('health-connect', 'Show details') }}
 					</NcActionButton>
 					<NcActionButton
 						v-show="personsLength !== 1"
 						:close-after-click="true"
 						icon="icon-delete"
-						@click="$store.dispatch('deletePerson', persons[menuOpenPersonId])"
+						@click="store.deletePerson(persons[menuOpenPersonId])"
 					>
-						{{ t('health', 'Delete') }}
+						{{ t('health-connect', 'Delete') }}
 					</NcActionButton>
 				</template>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleWeight"
-					:title="t('health', 'Weight')"
+					:title="t('health-connect', 'Weight')"
 					icon="icon-quota"
 					:class="(activeModule === 'weight' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'weight')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'weight')"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleFeeling"
-					:title="t('health', 'Feeling')"
+					:title="t('health-connect', 'Feeling')"
 					icon="icon-category-monitoring"
 					:class="(activeModule === 'feeling' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'feeling')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'feeling')"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleMeasurement"
-					:title="t('health', 'Measurement')"
+					:title="t('health-connect', 'Measurement')"
 					icon="icon-home"
 					:class="(activeModule === 'measurement' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'measurement')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'measurement')"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleSleep"
-					:title="t('health', 'Sleep')"
+					:title="t('health-connect', 'Sleep')"
 					icon="icon-download"
 					:class="(activeModule === 'sleep' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'sleep')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'sleep')"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleSmoking"
-					:title="t('health', 'Smoking')"
+					:title="t('health-connect', 'Smoking')"
 					icon="icon-address"
 					:class="(activeModule === 'smoking' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'smoking')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'smoking')"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleActivities"
-					:title="t('health', 'Activities')"
+					:title="t('health-connect', 'Activities')"
 					icon="icon-upload"
 					:class="(activeModule === 'activities' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'activities')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'activities')"
 				/>
 				<NcAppNavigationItem
 					v-if="p.enabledModuleMedicine"
-					:title="t('health', 'Medication')"
+					:title="t('health-connect', 'Medication')"
 					icon="icon-public"
 					:class="(activeModule === 'medicine' && index === activePersonId)?'active-module':''"
-					@click="$store.dispatch('setActivePerson', index); $store.dispatch('setActiveModule', 'medicine')"
+					@click="store.setActivePerson(index); $store.dispatch('setActiveModule', 'medicine')"
 				/>
 			</NcAppNavigationItem>
 			<NcAppNavigationNewItem
-				:title="t('health', 'New person')"
+				:title="t('health-connect', 'New person')"
 				@new-item="createPerson"
 			>
 				<template #icon>
@@ -116,7 +116,7 @@
 			</NcAppNavigationNewItem>
 		</template>
 		<template #footer>
-			<NcAppNavigationSettings :title="t('health', 'Information')">
+			<NcAppNavigationSettings :title="t('health-connect', 'Information')">
 				<NcAppNavigationItem
 					:title="t('tables', 'Donations')"
 					icon="icon-category-workflow"
@@ -129,8 +129,9 @@
 
 <script>
 import { NcAppNavigation, NcAppNavigationItem, NcActionButton, NcAppNavigationSettings, NcAppNavigationNewItem } from '@nextcloud/vue'
-import { mapState, mapGetters } from 'vuex'
-import IconPlus from 'vue-material-design-icons/Plus'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import IconPlus from 'vue-material-design-icons/Plus.vue'
 import IconPerson from 'vue-material-design-icons/Account.vue'
 
 export default {
@@ -144,6 +145,20 @@ export default {
 		IconPlus,
 		IconPerson,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activePersonId, activeModule, showSidebar, persons, person, personsLength } = storeToRefs(store)
+		
+		return {
+			store,
+			activePersonId,
+			activeModule,
+			showSidebar,
+			persons,
+			person,
+			personsLength,
+		}
+	},
 	data() {
 		return {
 			menuOpenPersonId: 0,
@@ -151,8 +166,6 @@ export default {
 		}
 	},
 	computed: {
-		...mapState(['activePersonId', 'activeModule', 'showSidebar', 'persons']),
-		...mapGetters(['person', 'personsLength']),
 		getPersons() {
 			return this.persons && this.persons.length > 0
 				// eslint-disable-next-line vue/no-side-effects-in-computed-properties
@@ -165,11 +178,11 @@ export default {
 			window.open(link, '_blank')
 		},
 		createPerson(name) {
-			this.$store.dispatch('addPerson', name)
-			this.$store.commit('showSidebar', true)
+			this.store.addPerson(name)
+			this.store.showSidebar = true
 		},
 		personUpdateName(v) {
-			this.$store.dispatch('setValue', { id: this.persons[this.menuOpenPersonId].id, key: 'name', value: v })
+			this.store.setValue({ id: this.persons[this.menuOpenPersonId].id, key: 'name', value: v })
 		},
 		closeNewPersonForm() {
 			this.$refs.newPersonName.value = ''

@@ -23,12 +23,12 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Services;
+namespace OCA\HealthConnect\Services;
 
 use DateTime;
 use Exception;
-use OCA\Health\Db\Sleepdata;
-use OCA\Health\Db\SleepdataMapper;
+use OCA\HealthConnect\Db\Sleepdata;
+use OCA\HealthConnect\Db\SleepdataMapper;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Http;
 

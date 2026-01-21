@@ -22,9 +22,9 @@
  *
  */
 
-namespace OCA\Health\Db;
+namespace OCA\HealthConnect\Db;
 
-use OCA\Health\Services\PermissionHelperService;
+use OCA\HealthConnect\Services\PermissionHelperService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;

@@ -26,7 +26,7 @@ import { generateUrl } from '@nextcloud/router'
 export class MeasurementApi {
 
 	url(url) {
-		url = `/apps/health/measurement${url}`
+		url = `/apps/health-connect/measurement${url}`
 		return generateUrl(url)
 	}
 

@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
+import Chart from '../../shared/Chart.vue'
 import moment from '@nextcloud/moment'
 
 export default {
@@ -54,7 +54,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Duration', {}),
+					title: t('health-connect', 'Duration', {}),
 					columnId: 'duration',
 					timeId: 'asleep',
 					valueId: 'calculate',
@@ -85,7 +85,7 @@ export default {
 					axesId: 'duration',
 				},
 				{
-					title: t('health', 'Quality', {}),
+					title: t('health-connect', 'Quality', {}),
 					columnId: 'quality',
 					timeId: 'asleep',
 					valueId: 'quality',
@@ -100,7 +100,7 @@ export default {
 					axesId: 'quality',
 				},
 				{
-					title: t('health', 'Counted wakeups', {}),
+					title: t('health-connect', 'Counted wakeups', {}),
 					columnId: 'countedWakeups',
 					timeId: 'asleep',
 					valueId: 'countedWakeups',
@@ -119,7 +119,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -143,7 +143,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Duration [hours]'),
+								labelString: t('health-connect', 'Duration [hours]'),
 							},
 							ticks: {
 								stepSize: 1,
@@ -162,7 +162,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Quality'),
+								labelString: t('health-connect', 'Quality'),
 							},
 							ticks: {
 								stepSize: 1,
@@ -180,7 +180,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Wakeups'),
+								labelString: t('health-connect', 'Wakeups'),
 							},
 							ticks: {
 								stepSize: 1,

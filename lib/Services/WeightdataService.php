@@ -23,11 +23,11 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Services;
+namespace OCA\HealthConnect\Services;
 
 use Exception;
-use OCA\Health\Db\Weightdata;
-use OCA\Health\Db\WeightdataMapper;
+use OCA\HealthConnect\Db\Weightdata;
+use OCA\HealthConnect\Db\WeightdataMapper;
 use OCP\AppFramework\Http;
 
 class WeightdataService {

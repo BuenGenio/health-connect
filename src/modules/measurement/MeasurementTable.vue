@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'measurement dataset')"
+			:entity-name="t('health-connect', 'measurement dataset')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
 
 export default {
@@ -56,7 +56,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Date'),
+					name: t('health-connect', 'Date'),
 					columnId: 'datetime',
 					type: 'datetime',
 					show: true,
@@ -65,7 +65,7 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Temperature'),
+					name: t('health-connect', 'Temperature'),
 					columnId: 'temperature',
 					type: 'number',
 					show: this.person.measurementColumnTemperature,
@@ -73,28 +73,28 @@ export default {
 					max: 42,
 				},
 				{
-					name: t('health', 'Heart rate'),
+					name: t('health-connect', 'Heart rate'),
 					columnId: 'heartRate',
 					type: 'number',
 					show: this.person.measurementColumnHeartRate,
 					min: 0,
 				},
 				{
-					name: t('health', 'Blood pressure systolic'),
+					name: t('health-connect', 'Blood pressure systolic'),
 					columnId: 'bloodPressureS',
 					type: 'number',
 					show: this.person.measurementColumnBloodPres,
 					min: 0,
 				},
 				{
-					name: t('health', 'Blood pressure diastolic'),
+					name: t('health-connect', 'Blood pressure diastolic'),
 					columnId: 'bloodPressureD',
 					type: 'number',
 					show: this.person.measurementColumnBloodPres,
 					min: 0,
 				},
 				{
-					name: t('health', 'Oxygen saturation'),
+					name: t('health-connect', 'Oxygen saturation'),
 					columnId: 'oxygenSat',
 					type: 'number',
 					show: this.person.measurementColumnOxygenSat,
@@ -110,7 +110,7 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Blood sugar'),
+					name: t('health-connect', 'Blood sugar'),
 					columnId: 'bloodSugar',
 					type: 'number',
 					show: this.person.measurementColumnBloodSugar,
@@ -126,15 +126,15 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Defecation'),
+					name: t('health-connect', 'Defecation'),
 					columnId: 'defecation',
 					type: 'select',
 					show: this.person.measurementColumnDefecation,
 					options: [
-						{ id: 0, label: t('health', 'Low', {}) },
-						{ id: 1, label: t('health', 'Medium', {}) },
-						{ id: 2, label: t('health', 'High', {}) },
-						{ id: 3, label: t('health', 'Very high', {}) },
+						{ id: 0, label: t('health-connect', 'Low', {}) },
+						{ id: 1, label: t('health-connect', 'Medium', {}) },
+						{ id: 2, label: t('health-connect', 'High', {}) },
+						{ id: 3, label: t('health-connect', 'Very high', {}) },
 					],
 					style(value) {
 						if (value === 3) {
@@ -145,15 +145,15 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Appetite'),
+					name: t('health-connect', 'Appetite'),
 					columnId: 'appetite',
 					type: 'select',
 					show: this.person.measurementColumnAppetite,
 					options: [
-						{ id: 0, label: t('health', 'Low', {}) },
-						{ id: 1, label: t('health', 'Medium', {}) },
-						{ id: 2, label: t('health', 'High', {}) },
-						{ id: 3, label: t('health', 'Very high', {}) },
+						{ id: 0, label: t('health-connect', 'Low', {}) },
+						{ id: 1, label: t('health-connect', 'Medium', {}) },
+						{ id: 2, label: t('health-connect', 'High', {}) },
+						{ id: 3, label: t('health-connect', 'Very high', {}) },
 					],
 					style(value) {
 						if (value === 3) {
@@ -164,15 +164,15 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Allergies'),
+					name: t('health-connect', 'Allergies'),
 					columnId: 'allergies',
 					type: 'select',
 					show: this.person.measurementColumnAllergies,
 					options: [
-						{ id: 0, label: t('health', 'Low', {}) },
-						{ id: 1, label: t('health', 'Medium', {}) },
-						{ id: 2, label: t('health', 'High', {}) },
-						{ id: 3, label: t('health', 'Very high', {}) },
+						{ id: 0, label: t('health-connect', 'Low', {}) },
+						{ id: 1, label: t('health-connect', 'Medium', {}) },
+						{ id: 2, label: t('health-connect', 'High', {}) },
+						{ id: 3, label: t('health-connect', 'Very high', {}) },
 					],
 					style(value) {
 						if (value === 3) {
@@ -183,11 +183,11 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
-					placeholder: t('health', 'Give some comment, if you want...', {}),
+					placeholder: t('health-connect', 'Give some comment, if you want...', {}),
 					maxlength: 1000,
 				},
 			]
@@ -196,15 +196,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('measurementDatasetsAppend', item)
+			this.store.measurementDatasetsAppend(item)
 		},
 		updateItem(item) {
 			// console.debug('update item', item)
-			this.$store.dispatch('measurementDatasetsUpdate', item)
+			this.store.measurementDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('measurementDatasetsDelete', item)
+			this.store.measurementDatasetsDelete(item)
 		},
 	},
 }

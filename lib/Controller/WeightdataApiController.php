@@ -23,9 +23,9 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Controller;
+namespace OCA\HealthConnect\Controller;
 
-use OCA\Health\Services\WeightdataService;
+use OCA\HealthConnect\Services\WeightdataService;
 use OCP\AppFramework\ApiController;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IRequest;

@@ -23,7 +23,7 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Controller;
+namespace OCA\HealthConnect\Controller;
 
 use OCA\Text\Event\LoadEditor;
 use OCP\AppFramework\Controller;
@@ -46,7 +46,7 @@ class PageController extends Controller {
 	 * @NoCSRFRequired
 	 */
 	public function index(): TemplateResponse {
-		Util::addScript($this->appName, 'health-main');
+		Util::addScript($this->appName, 'health-connect-main');
 
 		if (class_exists(LoadEditor::class)) {
 			$this->eventDispatcher->dispatchTyped(new LoadEditor());

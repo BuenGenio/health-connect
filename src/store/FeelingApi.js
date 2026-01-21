@@ -26,7 +26,7 @@ import { generateUrl } from '@nextcloud/router'
 export class FeelingApi {
 
 	url(url) {
-		url = `/apps/health/feeling${url}`
+		url = `/apps/health-connect/feeling${url}`
 		return generateUrl(url)
 	}
 

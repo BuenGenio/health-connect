@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'smoking data')"
+			:entity-name="t('health-connect', 'smoking data')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 
 export default {
 	name: 'SmokingTable',
@@ -55,7 +55,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Date'),
+					name: t('health-connect', 'Date'),
 					columnId: 'date',
 					type: 'date',
 					show: true,
@@ -64,28 +64,28 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Cigarettes'),
+					name: t('health-connect', 'Cigarettes'),
 					columnId: 'cigarettes',
 					type: 'number',
 					show: this.person.smokingColumnCigarettes,
 				},
 				{
-					name: t('health', 'Withdrawal symptoms'),
+					name: t('health-connect', 'Withdrawal symptoms'),
 					columnId: 'desireLevel',
 					type: 'select',
 					options: [
-						{ id: 0, label: t('health', 'None') },
-						{ id: 1, label: t('health', 'Noticeable') },
-						{ id: 2, label: t('health', 'Some') },
-						{ id: 3, label: t('health', 'Moderate') },
-						{ id: 4, label: t('health', 'Strong') },
-						{ id: 5, label: t('health', 'Very strong') },
-						{ id: 6, label: t('health', 'Extreme') },
+						{ id: 0, label: t('health-connect', 'None') },
+						{ id: 1, label: t('health-connect', 'Noticeable') },
+						{ id: 2, label: t('health-connect', 'Some') },
+						{ id: 3, label: t('health-connect', 'Moderate') },
+						{ id: 4, label: t('health-connect', 'Strong') },
+						{ id: 5, label: t('health-connect', 'Very strong') },
+						{ id: 6, label: t('health-connect', 'Extreme') },
 					],
 					show: this.person.smokingColumnDesireLevel,
 				},
 				{
-					name: t('health', 'Saved money'),
+					name: t('health-connect', 'Saved money'),
 					columnId: 'savedMoney',
 					type: 'calculate',
 					calc(dataset) {
@@ -93,7 +93,7 @@ export default {
 						if (!this.calcData.price || !this.calcData.start) {
 							return null
 						} else if (dataset.cigarettes >= this.calcData.start) {
-							return t('health', 'Nothing saved')
+							return t('health-connect', 'Nothing saved')
 						} else {
 							const count = this.calcData.start - dataset.cigarettes
 							const currency = this.calcData.currency ? this.calcData.currency : ''
@@ -108,7 +108,7 @@ export default {
 					show: this.person.smokingColumnSavedMoney,
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
@@ -119,15 +119,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('smokingDatasetsAppend', item)
+			this.store.smokingDatasetsAppend(item)
 		},
 		updateItem(item) {
 			// console.debug('update item', item)
-			this.$store.dispatch('smokingDatasetsUpdate', item)
+			this.store.smokingDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('smokingDatasetsDelete', item)
+			this.store.smokingDatasetsDelete(item)
 		},
 	},
 }

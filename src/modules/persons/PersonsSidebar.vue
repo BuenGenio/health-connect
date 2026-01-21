@@ -22,29 +22,29 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'General settings') }}</h3></li>
-		<li><h4>{{ t('health', 'Age') }}</h4></li>
+		<li><h3>{{ t('health-connect', 'General settings') }}</h3></li>
+		<li><h4>{{ t('health-connect', 'Age') }}</h4></li>
 		<NcActionInput
 			type="number"
 			:value="person.age"
 			icon="icon-user"
 			@submit="updateAge"
 		/>
-		<li><h4>{{ t('health', 'Height') }}<span>{{ t('health', 'in cm') }}</span></h4></li>
+		<li><h4>{{ t('health-connect', 'Height') }}<span>{{ t('health-connect', 'in cm') }}</span></h4></li>
 		<NcActionInput
 			type="number"
 			:value="person.size"
 			icon="icon-fullscreen"
 			@submit="updateSize"
 		/>
-		<li><h4>{{ t('health', 'Sex') }}</h4></li>
+		<li><h4>{{ t('health-connect', 'Sex') }}</h4></li>
 		<NcActionRadio
 			name="sex"
 			value="female"
 			:checked="person.sex === 'female'"
 			@change="updateSex('female')"
 		>
-			{{ t('health', 'female') }}
+			{{ t('health-connect', 'female') }}
 		</NcActionRadio>
 		<NcActionRadio
 			name="sex"
@@ -52,103 +52,104 @@
 			:checked="person.sex === 'male'"
 			@change="updateSex('male')"
 		>
-			{{ t('health', 'male') }}
+			{{ t('health-connect', 'male') }}
 		</NcActionRadio>
-		<li><h4>{{ t('health', 'Currency') }}</h4></li>
+		<li><h4>{{ t('health-connect', 'Currency') }}</h4></li>
 		<NcActionInput
 			:value="person.currency"
 			icon="icon-rename"
-			@submit="$store.dispatch('setValue', { key: 'currency', value: $event.target[1].value })"
+			@submit="store.setValue({ key: 'currency', value: $event.target[1].value })"
 		/>
-		<li><h3>{{ t('health', 'Manage modules') }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Manage modules') }}</h3></li>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleWeight"
 			value="weight"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleWeight', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleWeight', value: $event.target.checked })"
 		>
-			{{ t('health', 'Weight') }}
+			{{ t('health-connect', 'Weight') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleFeeling"
 			value="feeling"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleFeeling', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleFeeling', value: $event.target.checked })"
 		>
-			{{ t('health', 'Feeling') }}
+			{{ t('health-connect', 'Feeling') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleMeasurement"
 			value="measurement"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleMeasurement', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleMeasurement', value: $event.target.checked })"
 		>
-			{{ t('health', 'Measurement') }}
+			{{ t('health-connect', 'Measurement') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleActivities"
 			value="activities"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleActivities', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleActivities', value: $event.target.checked })"
 		>
-			{{ t('health', 'Activities') }}
+			{{ t('health-connect', 'Activities') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person && false"
 			:checked="person.enabledModuleBreaks"
 			value="breaks"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleBreaks', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleBreaks', value: $event.target.checked })"
 		>
-			{{ t('health', 'Breaks') }}
+			{{ t('health-connect', 'Breaks') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleMedicine"
 			value="medicine"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleMedicine', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleMedicine', value: $event.target.checked })"
 		>
-			{{ t('health', 'Medication') }}
+			{{ t('health-connect', 'Medication') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person && false"
 			:checked="person.enabledModuleActivities"
 			value="activities"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleActivities', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleActivities', value: $event.target.checked })"
 		>
-			{{ t('health', 'Activities') }}
+			{{ t('health-connect', 'Activities') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleSleep"
 			value="sleep"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleSleep', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleSleep', value: $event.target.checked })"
 		>
-			{{ t('health', 'Sleep') }}
+			{{ t('health-connect', 'Sleep') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person && false"
 			:checked="person.enabledModuleNutrition"
 			value="nutrition"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleNutrition', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleNutrition', value: $event.target.checked })"
 		>
-			{{ t('health', 'Nutrition') }}
+			{{ t('health-connect', 'Nutrition') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			v-if="person"
 			:checked="person.enabledModuleSmoking"
 			value="smoking"
-			@change="$store.dispatch('setValue', { key: 'enabledModuleSmoking', value: $event.target.checked })"
+			@change="store.setValue({ key: 'enabledModuleSmoking', value: $event.target.checked })"
 		>
-			{{ t('health', 'Smoking') }}
+			{{ t('health-connect', 'Smoking') }}
 		</NcActionCheckbox>
 	</ul>
 </template>
 
 <script>
-import NcActionRadio from '@nextcloud/vue/dist/Components/NcActionRadio'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
-import NcActionInput from '@nextcloud/vue/dist/Components/NcActionInput'
-import { mapState, mapGetters } from 'vuex'
+import { NcActionRadio } from '@nextcloud/vue'
+import { NcActionCheckbox } from '@nextcloud/vue'
+import { NcActionInput } from '@nextcloud/vue'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
 
 export default {
 	name: 'PersonsSidebar',
@@ -157,19 +158,27 @@ export default {
 		NcActionRadio,
 		NcActionInput,
 	},
-	computed: {
-		...mapState(['activeModule', 'showSidebar', 'persons']),
-		...mapGetters(['person']),
+	setup() {
+		const store = useHealthStore()
+		const { activeModule, showSidebar, persons, person } = storeToRefs(store)
+		
+		return {
+			store,
+			activeModule,
+			showSidebar,
+			persons,
+			person,
+		}
 	},
 	methods: {
 		updateAge(e) {
-			this.$store.dispatch('setValue', { key: 'age', value: e.target[1].value })
+			this.store.setValue({ key: 'age', value: e.target[1].value })
 		},
 		updateSize(e) {
-			this.$store.dispatch('setValue', { key: 'size', value: e.target[1].value })
+			this.store.setValue({ key: 'size', value: e.target[1].value })
 		},
 		updateSex(sex) {
-			this.$store.dispatch('setValue', { key: 'sex', value: sex })
+			this.store.setValue({ key: 'sex', value: sex })
 		},
 	},
 }

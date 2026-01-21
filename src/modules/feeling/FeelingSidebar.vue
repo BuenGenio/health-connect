@@ -22,55 +22,56 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'Column selection', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Column selection', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.feelingColumnMood"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnMood', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnMood', value: $event.target.checked })"
 		>
-			{{ t('health', 'Mood', {}) }}
+			{{ t('health-connect', 'Mood', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.feelingColumnSadnessLevel"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnSadnessLevel', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnSadnessLevel', value: $event.target.checked })"
 		>
-			{{ t('health', 'Sadness level', {}) }}
+			{{ t('health-connect', 'Sadness level', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.feelingColumnSymptoms"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnSymptoms', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnSymptoms', value: $event.target.checked })"
 		>
-			{{ t('health', 'Symptoms') }}
+			{{ t('health-connect', 'Symptoms') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.feelingColumnAttacks"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnAttacks', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnAttacks', value: $event.target.checked })"
 		>
-			{{ t('health', 'Attacks') }}
+			{{ t('health-connect', 'Attacks') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.feelingColumnMedication"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnMedication', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnMedication', value: $event.target.checked })"
 		>
-			{{ t('health', 'Medication') }}
+			{{ t('health-connect', 'Medication') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.feelingColumnPain"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnPain', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnPain', value: $event.target.checked })"
 		>
-			{{ t('health', 'Pain') }}
+			{{ t('health-connect', 'Pain') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.feelingColumnEnergy"
-			@change="$store.dispatch('setValue', { key: 'feelingColumnEnergy', value: $event.target.checked })"
+			@change="store.setValue({ key: 'feelingColumnEnergy', value: $event.target.checked })"
 		>
-			{{ t('health', 'Energy') }}
+			{{ t('health-connect', 'Energy') }}
 		</NcActionCheckbox>
 	</ul>
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import { NcActionCheckbox } from '@nextcloud/vue'
 
 export default {
 	name: 'FeelingSidebar',

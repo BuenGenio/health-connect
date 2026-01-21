@@ -23,12 +23,12 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Services;
+namespace OCA\HealthConnect\Services;
 
 use Exception;
-use OCA\Health\Db\Acl;
-use OCA\Health\Db\AclMapper;
-use OCA\Health\Db\PersonMapper;
+use OCA\HealthConnect\Db\Acl;
+use OCA\HealthConnect\Db\AclMapper;
+use OCA\HealthConnect\Db\PersonMapper;
 use Psr\Log\LoggerInterface;
 
 class PermissionService {

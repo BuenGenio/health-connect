@@ -20,16 +20,17 @@
  *
  */
 
-import Vue from 'vue'
-import Vuex from 'vuex'
-import store from './store/store'
-import App from './App'
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import App from './App.vue'
 
-Vue.use(Vuex)
-Vue.mixin({ methods: { t, n } })
+const app = createApp(App)
+const pinia = createPinia()
 
-export default new Vue({
-	el: '#content',
-	store,
-	render: h => h(App),
-})
+app.use(pinia)
+
+// Add global methods for translation
+app.config.globalProperties.t = t
+app.config.globalProperties.n = n
+
+app.mount('#content')

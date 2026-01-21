@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
+import Chart from '../../shared/Chart.vue'
 
 export default {
 	name: 'FeelingChart',
@@ -53,7 +53,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Mood', {}),
+					title: t('health-connect', 'Mood', {}),
 					columnId: 'mood',
 					timeId: 'datetime',
 					valueId: 'mood',
@@ -69,7 +69,7 @@ export default {
 					axesId: 'percents',
 				},
 				{
-					title: t('health', 'Sadness level', {}),
+					title: t('health-connect', 'Sadness level', {}),
 					columnId: 'sadnessLevel',
 					timeId: 'datetime',
 					valueId: 'sadnessLevel',
@@ -84,7 +84,7 @@ export default {
 					axesId: 'percents',
 				},
 				{
-					title: t('health', 'Symptoms', {}),
+					title: t('health-connect', 'Symptoms', {}),
 					columnId: 'symptoms',
 					timeId: 'datetime',
 					valueId: 'symptoms',
@@ -100,7 +100,7 @@ export default {
 					axesId: 'percents',
 				},
 				{
-					title: t('health', 'Attacks', {}),
+					title: t('health-connect', 'Attacks', {}),
 					columnId: 'attacks',
 					timeId: 'datetime',
 					valueId: 'attacks',
@@ -116,7 +116,7 @@ export default {
 					axesId: 'percents',
 				},
 				{
-					title: t('health', 'Pain', {}),
+					title: t('health-connect', 'Pain', {}),
 					columnId: 'pain',
 					timeId: 'datetime',
 					valueId: 'pain',
@@ -131,7 +131,7 @@ export default {
 					axesId: 'percents',
 				},
 				{
-					title: t('health', 'Energy', {}),
+					title: t('health-connect', 'Energy', {}),
 					columnId: 'energy',
 					timeId: 'datetime',
 					valueId: 'energy',
@@ -150,7 +150,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -174,7 +174,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Values [%]'),
+								labelString: t('health-connect', 'Values [%]'),
 							},
 							position: 'left',
 							ticks: {

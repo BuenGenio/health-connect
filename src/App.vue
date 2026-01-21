@@ -1,10 +1,10 @@
 <template>
-	<NcContent :class="{'icon-loading': initialLoading}" app-name="health">
+	<NcContent :class="{'icon-loading': initialLoading}" app-name="health-connect">
 		<PersonsNavigation />
 		<NcAppContent>
 			<div class="content-menu-top-right">
 				<NcActions v-if="canManage" :title="'Details'">
-					<NcActionButton :aria-label="t('health', 'Show sidebar')" icon="icon-menu-sidebar" @click="$store.commit('showSidebar', !showSidebar)" />
+					<NcActionButton :aria-label="t('health-connect', 'Show sidebar')" icon="icon-menu-sidebar" @click="store.showSidebar = !showSidebar" />
 				</NcActions>
 			</div>
 			<PersonsContent v-if="person && activeModule === 'person'" />
@@ -23,16 +23,17 @@
 
 <script>
 import { NcContent, NcAppContent, NcActionButton, NcActions } from '@nextcloud/vue'
-import PersonsNavigation from './modules/persons/PersonsNavigation'
-import WeightContent from './modules/weight/WeightContent'
-import FeelingContent from './modules/feeling/FeelingContent'
-import { mapState, mapGetters } from 'vuex'
-import PersonsContent from './modules/persons/PersonsContent'
-import SleepContent from './modules/sleep/SleepContent'
-import MeasurementContent from './modules/measurement/MeasurementContent'
-import SmokingContent from './modules/smoking/SmokingContent'
-import ActivitiesContent from './modules/activities/ActivitiesContent'
-import MedicationContent from './modules/medication/MedicationContent'
+import PersonsNavigation from './modules/persons/PersonsNavigation.vue'
+import WeightContent from './modules/weight/WeightContent.vue'
+import FeelingContent from './modules/feeling/FeelingContent.vue'
+import { useHealthStore } from './store/index.js'
+import { storeToRefs } from 'pinia'
+import PersonsContent from './modules/persons/PersonsContent.vue'
+import SleepContent from './modules/sleep/SleepContent.vue'
+import MeasurementContent from './modules/measurement/MeasurementContent.vue'
+import SmokingContent from './modules/smoking/SmokingContent.vue'
+import ActivitiesContent from './modules/activities/ActivitiesContent.vue'
+import MedicationContent from './modules/medication/MedicationContent.vue'
 import Sidebar from './Sidebar.vue'
 import Startpage from './Startpage.vue'
 
@@ -55,18 +56,29 @@ export default {
 		ActivitiesContent,
 		MedicationContent,
 	},
+	setup() {
+		const store = useHealthStore()
+		const { activePersonId, activeModule, showSidebar, persons, initialLoading, person, canManage } = storeToRefs(store)
+		
+		return {
+			store,
+			activePersonId,
+			activeModule,
+			showSidebar,
+			persons,
+			initialLoading,
+			person,
+			canManage,
+		}
+	},
 	data() {
 		return {
 			loading: true,
 		}
 	},
-	computed: {
-		...mapState(['activePersonId', 'activeModule', 'showSidebar', 'persons', 'initialLoading']),
-		...mapGetters(['person', 'canManage']),
-	},
 	async beforeMount() {
 		this.loading = true
-		await this.$store.dispatch('loadPersons')
+		await this.store.loadPersons()
 		this.loading = false
 	},
 }

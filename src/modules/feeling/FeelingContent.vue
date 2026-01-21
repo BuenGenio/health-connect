@@ -23,10 +23,10 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Feeling', {}) }}
+			{{ t('health-connect', 'Feeling', {}) }}
 		</h2>
 
-		<h3>{{ t('health', 'Chart', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Chart', {}) }}</h3>
 		<FeelingChart
 			v-if="!loading"
 			:person="person"
@@ -34,7 +34,7 @@
 		/>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Data', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Data', {}) }}</h3>
 		<FeelingTable
 			v-if="!loading"
 			:data="feelingData"
@@ -45,9 +45,10 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import FeelingTable from './FeelingTable'
-import FeelingChart from './FeelingChart'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import FeelingTable from './FeelingTable.vue'
+import FeelingChart from './FeelingChart.vue'
 
 export default {
 	name: 'FeelingContent',

@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
+import Chart from '../../shared/Chart.vue'
 
 export default {
 	name: 'MeasurementChart',
@@ -53,7 +53,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Temperature', {}),
+					title: t('health-connect', 'Temperature', {}),
 					columnId: 'temperature',
 					timeId: 'datetime',
 					valueId: 'temperature',
@@ -67,7 +67,7 @@ export default {
 					axesId: 'temperature',
 				},
 				{
-					title: t('health', 'Heart rate', {}),
+					title: t('health-connect', 'Heart rate', {}),
 					columnId: 'heartRate',
 					timeId: 'datetime',
 					valueId: 'heartRate',
@@ -81,7 +81,7 @@ export default {
 					axesId: 'heartRate',
 				},
 				{
-					title: t('health', 'Blood pressure systolic', {}),
+					title: t('health-connect', 'Blood pressure systolic', {}),
 					columnId: 'bloodPressureS',
 					timeId: 'datetime',
 					valueId: 'bloodPressureS',
@@ -95,7 +95,7 @@ export default {
 					axesId: 'bloodPressure',
 				},
 				{
-					title: t('health', 'Blood pressure diastolic', {}),
+					title: t('health-connect', 'Blood pressure diastolic', {}),
 					columnId: 'bloodPressureD',
 					timeId: 'datetime',
 					valueId: 'bloodPressureD',
@@ -109,7 +109,7 @@ export default {
 					axesId: 'bloodPressure',
 				},
 				{
-					title: t('health', 'Oxygen saturation', {}),
+					title: t('health-connect', 'Oxygen saturation', {}),
 					columnId: 'oxygenSat',
 					timeId: 'datetime',
 					valueId: 'oxygenSat',
@@ -123,7 +123,7 @@ export default {
 					axesId: 'oxygenSat',
 				},
 				{
-					title: t('health', 'Blood sugar', {}),
+					title: t('health-connect', 'Blood sugar', {}),
 					columnId: 'bloodSugar',
 					timeId: 'datetime',
 					valueId: 'bloodSugar',
@@ -137,7 +137,7 @@ export default {
 					axesId: 'bloodSugar',
 				},
 				{
-					title: t('health', 'Defecation', {}),
+					title: t('health-connect', 'Defecation', {}),
 					columnId: 'defecation',
 					timeId: 'datetime',
 					valueId: 'defecation',
@@ -159,7 +159,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -182,14 +182,14 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Values'),
+								labelString: t('health-connect', 'Values'),
 							},
 						},
 						{
 							id: 'heartRate',
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Heart rate'),
+								labelString: t('health-connect', 'Heart rate'),
 							},
 							gridLines: {
 								display: false,
@@ -203,7 +203,7 @@ export default {
 							id: 'temperature',
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Temperature'),
+								labelString: t('health-connect', 'Temperature'),
 							},
 							gridLines: {
 								display: true,
@@ -216,7 +216,7 @@ export default {
 							id: 'bloodPressure',
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Blood pressure'),
+								labelString: t('health-connect', 'Blood pressure'),
 							},
 							gridLines: {
 								display: false,
@@ -230,7 +230,7 @@ export default {
 							id: 'defecation',
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Defecation'),
+								labelString: t('health-connect', 'Defecation'),
 							},
 							gridLines: {
 								display: false,
@@ -244,7 +244,7 @@ export default {
 							id: 'bloodSugar',
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Blood sugar'),
+								labelString: t('health-connect', 'Blood sugar'),
 							},
 							gridLines: {
 								display: false,
@@ -254,7 +254,7 @@ export default {
 							id: 'oxygenSat',
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Oxygen saturation'),
+								labelString: t('health-connect', 'Oxygen saturation'),
 							},
 							gridLines: {
 								display: false,

@@ -22,52 +22,52 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'Column selection', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Column selection', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.weightColumnWeight"
-			@change="$store.dispatch('setValue', { key: 'weightColumnWeight', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnWeight', value: $event.target.checked })"
 		>
-			{{ t('health', 'Weight', {}) }}
+			{{ t('health-connect', 'Weight', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.weightColumnBmi"
-			@change="$store.dispatch('setValue', { key: 'weightColumnBmi', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnBmi', value: $event.target.checked })"
 		>
-			{{ t('health', 'Body mass index (BMI)', {}) }}
+			{{ t('health-connect', 'Body mass index (BMI)', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.weightColumnBodyfat"
-			@change="$store.dispatch('setValue', { key: 'weightColumnBodyfat', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnBodyfat', value: $event.target.checked })"
 		>
-			{{ t('health', 'Bodyfat', {}) }}
+			{{ t('health-connect', 'Bodyfat', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.weightColumnMeasurement"
-			@change="$store.dispatch('setValue', { key: 'weightColumnMeasurement', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnMeasurement', value: $event.target.checked })"
 		>
-			{{ person.weightMeasurementName ? person.weightMeasurementName : t('health', 'Custom measurement') }}
+			{{ person.weightMeasurementName ? person.weightMeasurementName : t('health-connect', 'Custom measurement') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.weightColumnWaistSize"
-			@change="$store.dispatch('setValue', { key: 'weightColumnWaistSize', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnWaistSize', value: $event.target.checked })"
 		>
-			{{ t('health', 'Waist size', {}) }}
+			{{ t('health-connect', 'Waist size', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.weightColumnHipSize"
-			@change="$store.dispatch('setValue', { key: 'weightColumnHipSize', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnHipSize', value: $event.target.checked })"
 		>
-			{{ t('health', 'Hip size', {}) }}
+			{{ t('health-connect', 'Hip size', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.weightColumnMusclePart"
-			@change="$store.dispatch('setValue', { key: 'weightColumnMusclePart', value: $event.target.checked })"
+			@change="store.setValue({ key: 'weightColumnMusclePart', value: $event.target.checked })"
 		>
-			{{ t('health', 'Muscle part', {}) }}
+			{{ t('health-connect', 'Muscle part', {}) }}
 		</NcActionCheckbox>
 
-		<li><h3>{{ t('health', 'General settings', {}) }}</h3></li>
-		<li><h4>{{ t('health', 'Unit for weight', {}) }}</h4></li>
+		<li><h3>{{ t('health-connect', 'General settings', {}) }}</h3></li>
+		<li><h4>{{ t('health-connect', 'Unit for weight', {}) }}</h4></li>
 		<NcActionInput
 			type="text"
 			:value="person.weightUnit"
@@ -76,7 +76,7 @@
 		/>
 		<li>
 			<h4>
-				{{ t('health', 'Custom column name', {}) }}<span><br>{{ t('health', 'What else do you want to track? Set here a name and you can add data in the data-table. The values have to be numbers. Please do not forget to activate the column in the column selections.', {}) }}</span>
+				{{ t('health-connect', 'Custom column name', {}) }}<span><br>{{ t('health-connect', 'What else do you want to track? Set here a name and you can add data in the data-table. The values have to be numbers. Please do not forget to activate the column in the column selections.', {}) }}</span>
 			</h4>
 		</li>
 		<NcActionInput
@@ -89,16 +89,16 @@
 			<h3 class="toggable"
 				@click="showTargetOptions = !showTargetOptions"
 			>
-				{{ t('health', 'Target', {}) }}
+				{{ t('health-connect', 'Target', {}) }}
 			</h3>
 		</li>
 		<li>
 			<h4>
-				{{ t('health', 'Weight target') }}
+				{{ t('health-connect', 'Weight target') }}
 				<span>
-					{{ t('health', 'in {unit}', { unit: person.weightUnit }) }}
+					{{ t('health-connect', 'in {unit}', { unit: person.weightUnit }) }}
 					<br>
-					{{ t('health', 'Leave blank for none.') }}
+					{{ t('health-connect', 'Leave blank for none.') }}
 				</span>
 			</h4>
 		</li>
@@ -110,11 +110,11 @@
 		/>
 		<li>
 			<h4>
-				{{ t('health', 'Weight target initial weight') }}
+				{{ t('health-connect', 'Weight target initial weight') }}
 				<span>
-					{{ t('health', 'in {unit}', { unit: person.weightUnit }) }}
+					{{ t('health-connect', 'in {unit}', { unit: person.weightUnit }) }}
 					<br>
-					{{ t('health', 'This is your reference weight for the target.') }}
+					{{ t('health-connect', 'This is your reference weight for the target.') }}
 				</span>
 			</h4>
 		</li>
@@ -126,24 +126,25 @@
 		/>
 		<li>
 			<h4>
-				{{ t('health', 'Weight target bounty', {}) }}
+				{{ t('health-connect', 'Weight target bounty', {}) }}
 			</h4>
 		</li>
 		<div class="textarea-sidebar">
-			<textarea ref="weightTargetBounty" :value="person.weightTargetBounty" :placeholder="t('health', 'Add some bounty to motivate yourself, if you like to.', {})" />
+			<textarea ref="weightTargetBounty" :value="person.weightTargetBounty" :placeholder="t('health-connect', 'Add some bounty to motivate yourself, if you like to.', {})" />
 		</div>
 		<button
 			@click="updateWeightTargetBounty"
 		>
-			{{ t('health', 'Save bounty', {}) }}
+			{{ t('health-connect', 'Save bounty', {}) }}
 		</button>
 	</ul>
 </template>
 
 <script>
-import NcActionInput from '@nextcloud/vue/dist/Components/NcActionInput'
-import { mapState, mapGetters } from 'vuex'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
+import { NcActionInput } from '@nextcloud/vue'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import { NcActionCheckbox } from '@nextcloud/vue'
 
 export default {
 	name: 'WeightSidebar',
@@ -157,19 +158,19 @@ export default {
 	},
 	methods: {
 		updateWeightUnit(e) {
-			this.$store.dispatch('setValue', { key: 'weightUnit', value: e.target[1].value })
+			this.store.setValue({ key: 'weightUnit', value: e.target[1].value })
 		},
 		updateWeightTarget(e) {
-			this.$store.dispatch('setValue', { key: 'weightTarget', value: e.target[1].value })
+			this.store.setValue({ key: 'weightTarget', value: e.target[1].value })
 		},
 		updateWeightTargetInitialWeight(e) {
-			this.$store.dispatch('setValue', { key: 'weightTargetInitialWeight', value: e.target[1].value })
+			this.store.setValue({ key: 'weightTargetInitialWeight', value: e.target[1].value })
 		},
 		updateMeasurementName(e) {
-			this.$store.dispatch('setValue', { key: 'weightMeasurementName', value: e.target[1].value })
+			this.store.setValue({ key: 'weightMeasurementName', value: e.target[1].value })
 		},
 		updateWeightTargetBounty() {
-			this.$store.dispatch('setValue', { key: 'weightTargetBounty', value: this.$refs.weightTargetBounty.value })
+			this.store.setValue({ key: 'weightTargetBounty', value: this.$refs.weightTargetBounty.value })
 		},
 	},
 }

@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
+import Chart from '../../shared/Chart.vue'
 
 export default {
 	name: 'ActivitiesChart',
@@ -53,7 +53,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Burned calories', {}),
+					title: t('health-connect', 'Burned calories', {}),
 					columnId: 'calories',
 					timeId: 'datetime',
 					valueId: 'calories',
@@ -67,7 +67,7 @@ export default {
 					axesId: 'calories',
 				},
 				{
-					title: t('health', 'Duration', {}),
+					title: t('health-connect', 'Duration', {}),
 					columnId: 'duration',
 					timeId: 'datetime',
 					valueId: 'duration',
@@ -81,7 +81,7 @@ export default {
 					axesId: 'duration',
 				},
 				{
-					title: t('health', 'Feeling', {}),
+					title: t('health-connect', 'Feeling', {}),
 					columnId: 'feeling',
 					timeId: 'datetime',
 					valueId: 'feeling',
@@ -97,7 +97,7 @@ export default {
 					axesId: 'feeling',
 				},
 				{
-					title: t('health', 'Intensity', {}),
+					title: t('health-connect', 'Intensity', {}),
 					columnId: 'intensity',
 					timeId: 'datetime',
 					valueId: 'intensity',
@@ -113,7 +113,7 @@ export default {
 					axesId: 'intensity',
 				},
 				{
-					title: t('health', 'Distance', {}),
+					title: t('health-connect', 'Distance', {}),
 					columnId: 'distance',
 					timeId: 'datetime',
 					valueId: 'distance',
@@ -132,7 +132,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -156,7 +156,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Calories [kcal]'),
+								labelString: t('health-connect', 'Calories [kcal]'),
 							},
 							min: 0,
 							position: 'left',
@@ -175,7 +175,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Duration [min.]'),
+								labelString: t('health-connect', 'Duration [min.]'),
 							},
 							min: 0,
 							position: 'left',
@@ -194,7 +194,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Feeling after the activity [%]'),
+								labelString: t('health-connect', 'Feeling after the activity [%]'),
 							},
 							min: 0,
 							max: 100,
@@ -214,7 +214,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Intensity [%]'),
+								labelString: t('health-connect', 'Intensity [%]'),
 							},
 							min: 0,
 							max: 100,
@@ -234,7 +234,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Distance [{activitiesDistanceUnit}]', { activitiesDistanceUnit: this.person.activitiesDistanceUnit }),
+								labelString: t('health-connect', 'Distance [{activitiesDistanceUnit}]', { activitiesDistanceUnit: this.person.activitiesDistanceUnit }),
 							},
 							min: 0,
 							position: 'left',

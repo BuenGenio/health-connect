@@ -32,8 +32,8 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
-import MixinBmi from './MixinBmi'
+import Chart from '../../shared/Chart.vue'
+import MixinBmi from './MixinBmi.js'
 
 export default {
 	name: 'WeightChart',
@@ -54,7 +54,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Weight', {}),
+					title: t('health-connect', 'Weight', {}),
 					columnId: 'weight',
 					timeId: 'date',
 					valueId: 'weight',
@@ -68,7 +68,7 @@ export default {
 					axesId: 'primary',
 				},
 				{
-					title: t('health', 'BMI', {}),
+					title: t('health-connect', 'BMI', {}),
 					columnId: 'bmi',
 					timeId: 'date',
 					valueId: 'calculate',
@@ -86,7 +86,7 @@ export default {
 					axesId: 'bmi',
 				},
 				{
-					title: t('health', 'Target', {}),
+					title: t('health-connect', 'Target', {}),
 					columnId: 'target',
 					timeId: 'date',
 					valueId: 'static',
@@ -99,7 +99,7 @@ export default {
 					axesId: 'primary',
 				},
 				{
-					title: t('health', 'Initial weight', {}),
+					title: t('health-connect', 'Initial weight', {}),
 					columnId: 'initialWeight',
 					timeId: 'date',
 					valueId: 'static',
@@ -112,7 +112,7 @@ export default {
 					axesId: 'primary',
 				},
 				{
-					title: t('health', 'Body fat', {}),
+					title: t('health-connect', 'Body fat', {}),
 					columnId: 'bodyfat',
 					timeId: 'date',
 					valueId: 'bodyfat',
@@ -126,7 +126,7 @@ export default {
 					axesId: 'bodyfat',
 				},
 				{
-					title: 'weightMeasurementName' in this.person && this.person.weightMeasurementName ? this.person.weightMeasurementName : t('health', 'Measurement'),
+					title: 'weightMeasurementName' in this.person && this.person.weightMeasurementName ? this.person.weightMeasurementName : t('health-connect', 'Measurement'),
 					columnId: 'measurement',
 					timeId: 'date',
 					valueId: 'measurement',
@@ -141,7 +141,7 @@ export default {
 					axesId: 'measurement',
 				},
 				{
-					title: t('health', 'Waist size', {}),
+					title: t('health-connect', 'Waist size', {}),
 					columnId: 'waistSize',
 					timeId: 'date',
 					valueId: 'waistSize',
@@ -155,7 +155,7 @@ export default {
 					axesId: 'third',
 				},
 				{
-					title: t('health', 'Hip size', {}),
+					title: t('health-connect', 'Hip size', {}),
 					columnId: 'hipSize',
 					timeId: 'date',
 					valueId: 'hipSize',
@@ -169,7 +169,7 @@ export default {
 					axesId: 'third',
 				},
 				{
-					title: t('health', 'Muscle part', {}),
+					title: t('health-connect', 'Muscle part', {}),
 					columnId: 'musclePart',
 					timeId: 'date',
 					valueId: 'musclePart',
@@ -187,7 +187,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -211,7 +211,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Weight'),
+								labelString: t('health-connect', 'Weight'),
 							},
 							position: 'left',
 						},
@@ -232,7 +232,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Sizes'),
+								labelString: t('health-connect', 'Sizes'),
 							},
 						},
 						{
@@ -242,7 +242,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Body fat'),
+								labelString: t('health-connect', 'Body fat'),
 							},
 						},
 						{
@@ -252,7 +252,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Body mass index'),
+								labelString: t('health-connect', 'Body mass index'),
 							},
 						},
 						{
@@ -262,7 +262,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: this.person.weightMeasurementName ? this.person.weightMeasurementName : t('health', 'Measurement'),
+								labelString: this.person.weightMeasurementName ? this.person.weightMeasurementName : t('health-connect', 'Measurement'),
 							},
 						},
 						{
@@ -272,7 +272,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Muscle part'),
+								labelString: t('health-connect', 'Muscle part'),
 							},
 						},
 					],

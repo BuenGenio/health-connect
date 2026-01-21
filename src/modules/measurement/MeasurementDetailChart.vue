@@ -33,7 +33,7 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
+import Chart from '../../shared/Chart.vue'
 
 export default {
 	name: 'MeasurementDetailChart',
@@ -54,7 +54,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Temperature', {}),
+					title: t('health-connect', 'Temperature', {}),
 					columnId: 'temperature',
 					timeId: 'datetime',
 					valueId: 'temperature',
@@ -67,7 +67,7 @@ export default {
 					show: 'measurementColumnTemperature' in this.person && this.person.measurementColumnTemperature,
 				},
 				{
-					title: t('health', 'Heart rate', {}),
+					title: t('health-connect', 'Heart rate', {}),
 					columnId: 'heartRate',
 					timeId: 'datetime',
 					valueId: 'heartRate',
@@ -80,7 +80,7 @@ export default {
 					show: 'measurementColumnHeartRate' in this.person && this.person.measurementColumnHeartRate,
 				},
 				{
-					title: t('health', 'Blood pressure systolic', {}),
+					title: t('health-connect', 'Blood pressure systolic', {}),
 					columnId: 'bloodPressureS',
 					timeId: 'datetime',
 					valueId: 'bloodPressureS',
@@ -93,7 +93,7 @@ export default {
 					show: 'measurementColumnBloodPres' in this.person && this.person.measurementColumnBloodPres,
 				},
 				{
-					title: t('health', 'Blood pressure diastolic', {}),
+					title: t('health-connect', 'Blood pressure diastolic', {}),
 					columnId: 'bloodPressureD',
 					timeId: 'datetime',
 					valueId: 'bloodPressureD',
@@ -106,7 +106,7 @@ export default {
 					show: 'measurementColumnBloodPres' in this.person && this.person.measurementColumnBloodPres,
 				},
 				{
-					title: t('health', 'Oxygen saturation', {}),
+					title: t('health-connect', 'Oxygen saturation', {}),
 					columnId: 'oxygenSat',
 					timeId: 'datetime',
 					valueId: 'oxygenSat',
@@ -119,7 +119,7 @@ export default {
 					show: 'measurementColumnOxygenSat' in this.person && this.person.measurementColumnOxygenSat,
 				},
 				{
-					title: t('health', 'Blood sugar', {}),
+					title: t('health-connect', 'Blood sugar', {}),
 					columnId: 'bloodSugar',
 					timeId: 'datetime',
 					valueId: 'bloodSugar',
@@ -132,7 +132,7 @@ export default {
 					show: 'measurementColumnBloodSugar' in this.person && this.person.measurementColumnBloodSugar,
 				},
 				{
-					title: t('health', 'Defecation', {}),
+					title: t('health-connect', 'Defecation', {}),
 					columnId: 'defecation',
 					timeId: 'datetime',
 					valueId: 'defecation',
@@ -151,7 +151,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -174,7 +174,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Values'),
+								labelString: t('health-connect', 'Values'),
 							},
 							min: 0,
 							max: 100,

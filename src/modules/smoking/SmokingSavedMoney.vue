@@ -23,7 +23,7 @@
 <template>
 	<div>
 		<p v-if="sum > 0">
-			{{ t('health', 'Great, you saved {sum} yet.', { sum: '' + sum + currency }) }}
+			{{ t('health-connect', 'Great, you saved {sum} yet.', { sum: '' + sum + currency }) }}
 		</p>
 	</div>
 </template>

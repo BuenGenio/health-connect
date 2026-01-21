@@ -1,1 +1,1 @@
-<div id="vue-content"></div>
+<div id="content"></div>

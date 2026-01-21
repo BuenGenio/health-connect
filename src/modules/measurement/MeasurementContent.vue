@@ -23,17 +23,17 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Measurement', {}) }}
+			{{ t('health-connect', 'Measurement', {}) }}
 		</h2>
 
 		<h3 v-if="!person.measurementChartDetail">
-			{{ t('health', 'Chart', {}) }}
+			{{ t('health-connect', 'Chart', {}) }}
 		</h3>
 		<h3 v-if="person.measurementChartDetail">
-			{{ t('health', 'Charts', {}) }}
+			{{ t('health-connect', 'Charts', {}) }}
 		</h3>
 		<h4 v-if="person.measurementChartDetail">
-			{{ t('health', 'Overall view', {}) }}
+			{{ t('health-connect', 'Overall view', {}) }}
 		</h4>
 		<MeasurementChart
 			v-if="!loading"
@@ -43,7 +43,7 @@
 		<div v-if="loading" class="icon-loading" />
 
 		<h4 v-if="person.measurementChartDetail">
-			{{ t('health', 'Detail view', {}) }}
+			{{ t('health-connect', 'Detail view', {}) }}
 		</h4>
 		<MeasurementDetailChart
 			v-if="!loading && person.measurementChartDetail"
@@ -52,7 +52,7 @@
 		/>
 		<div v-if="loading && person.measurementChartDetail" class="icon-loading" />
 
-		<h3>{{ t('health', 'Data', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Data', {}) }}</h3>
 		<MeasurementTable
 			v-if="!loading"
 			:data="measurementData"
@@ -63,10 +63,11 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import MeasurementTable from './MeasurementTable'
-import MeasurementChart from './MeasurementChart'
-import MeasurementDetailChart from './MeasurementDetailChart'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import MeasurementTable from './MeasurementTable.vue'
+import MeasurementChart from './MeasurementChart.vue'
+import MeasurementDetailChart from './MeasurementDetailChart.vue'
 import moment from '@nextcloud/moment'
 
 export default {

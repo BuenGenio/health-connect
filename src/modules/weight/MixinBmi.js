@@ -1,9 +1,4 @@
-import { mapGetters } from 'vuex'
-
 export default {
-	components: {
-		...mapGetters(['person']),
-	},
 	methods: {
 		bmi(person, weight) {
 			if (person.size === null || person.age === null || weight === null) {
@@ -26,17 +21,17 @@ export default {
 			}
 
 			if (bmi < 18.5) {
-				return t('health', 'Underweight')
+				return t('health-connect', 'Underweight')
 			} else if (bmi >= 18.5 && bmi < 25) {
-				return t('health', 'Normal weight')
+				return t('health-connect', 'Normal weight')
 			} else if (bmi >= 25 && bmi < 30) {
-				return t('health', 'Pre-obesity')
+				return t('health-connect', 'Pre-obesity')
 			} else if (bmi >= 30 && bmi < 35) {
-				return t('health', 'Obesity class I')
+				return t('health-connect', 'Obesity class I')
 			} else if (bmi >= 35 && bmi < 40) {
-				return t('health', 'Obesity class II')
+				return t('health-connect', 'Obesity class II')
 			} else {
-				return t('health', 'Obesity class III')
+				return t('health-connect', 'Obesity class III')
 			}
 		},
 		statusClass(bmi) {
@@ -63,12 +58,12 @@ export default {
 			}
 			return data
 		},
-		bodyfat(weight, age, sex) {
-			if (!weight || !age || !sex) {
+		bodyfat(person, weight, age, sex) {
+			if (!weight || !age || !sex || !person) {
 				return null
 			}
 
-			const bmi = this.bmi(this.person, weight)
+			const bmi = this.bmi(person, weight)
 			const sexNumber = sex === 'female' ? 0 : 1
 			if (age <= 15) {
 				return (1.51 * bmi) - (0.7 * age) - (3.6 * sexNumber) + 1.4

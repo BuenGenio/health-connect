@@ -22,11 +22,11 @@
 
 <template>
 	<div>
-		<NcMultiselect
+		<NcSelectTags
 			v-if="isCurrentUser(person.userId)"
 			v-model="addAcl"
 			class="user-group-multiselect"
-			:placeholder="t('health', 'Share person with a user or group …')"
+			:placeholder="t('health-connect', 'Share person with a user or group …')"
 			:options="formatedSharees"
 			:user-select="true"
 			label="displayName"
@@ -38,12 +38,12 @@
 			@search-change="asyncFind"
 		>
 			<template #noOptions>
-				{{ isSearching ? t('health', 'Searching for users and groups …') : t('health', 'No participants found') }}
+				{{ isSearching ? t('health-connect', 'Searching for users and groups …') : t('health-connect', 'No participants found') }}
 			</template>
 			<template #noResult>
-				{{ isSearching ? t('health', 'Searching for users and groups …') : t('health', 'No participants found') }}
+				{{ isSearching ? t('health-connect', 'Searching for users and groups …') : t('health-connect', 'No participants found') }}
 			</template>
-		</NcMultiselect>
+		</NcSelectTags>
 
 		<ul
 			id="shareWithList"
@@ -54,7 +54,7 @@
 				<span class="has-tooltip username">
 					{{ person.userId }}
 					<span v-if="!isCurrentUser(person.userId)" class="person-originator-label">
-						{{ t('health', 'Originator') }}
+						{{ t('health-connect', 'Originator') }}
 					</span>
 				</span>
 			</li>
@@ -63,18 +63,18 @@
 				<div v-if="acl.type===1" class="avatardiv icon icon-group" />
 				<span class="has-tooltip username">
 					{{ acl.participant.displayname }}
-					<span v-if="acl.type===1">({{ t('health', 'Group') }})</span>
+					<span v-if="acl.type===1">({{ t('health-connect', 'Group') }})</span>
 				</span>
 
 				<NcActionCheckbox v-if="isCurrentUser(acl.participant.uid) || canManage" :checked="acl.permissionEdit" @change="clickEditAcl(acl)">
-					{{ t('health', 'Can edit') }}
+					{{ t('health-connect', 'Can edit') }}
 				</NcActionCheckbox>
 				<NcActions v-if="isCurrentUser(acl.participant.uid) || canManage" :force-menu="true">
 					<NcActionCheckbox :checked="acl.permissionManage" @change="clickManageAcl(acl)">
-						{{ t('health', 'Can manage') }}
+						{{ t('health-connect', 'Can manage') }}
 					</NcActionCheckbox>
 					<NcActionButton icon="icon-delete" @click="clickDeleteAcl(acl)">
-						{{ t('health', 'Delete') }}
+						{{ t('health-connect', 'Delete') }}
 					</NcActionButton>
 				</NcActions>
 			</li>
@@ -83,8 +83,9 @@
 </template>
 
 <script>
-import { NcAvatar, NcMultiselect, NcActions, NcActionButton, NcActionCheckbox } from '@nextcloud/vue'
-import { mapGetters, mapState } from 'vuex'
+import { NcAvatar, NcSelectTags, NcActions, NcActionButton, NcActionCheckbox } from '@nextcloud/vue'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
 import { getCurrentUser } from '@nextcloud/auth'
 import { showError } from '@nextcloud/dialogs'
 import debounce from 'lodash.debounce'
@@ -96,7 +97,7 @@ export default {
 		NcActions,
 		NcActionButton,
 		NcActionCheckbox,
-		NcMultiselect,
+		NcSelectTags,
 	},
 	data() {
 		return {
@@ -107,15 +108,19 @@ export default {
 			newOwner: null,
 		}
 	},
+	setup() {
+		const store = useHealthStore()
+		const { sharees, canEdit, canManage, person } = storeToRefs(store)
+		
+		return {
+			store,
+			sharees,
+			canEdit,
+			canManage,
+			person,
+		}
+	},
 	computed: {
-		...mapState([
-			'sharees',
-		]),
-		...mapGetters([
-			'canEdit',
-			'canManage',
-			'person',
-		]),
 		isCurrentUser() {
 			return (uid) => uid === getCurrentUser().uid
 		},
@@ -155,7 +160,7 @@ export default {
 	methods: {
 		debouncedFind: debounce(async function(query) {
 			this.isSearching = true
-			await this.$store.dispatch('loadSharees', query)
+			await this.store.loadSharees(query)
 			this.isSearching = false
 		}, 300),
 		async asyncFind(query) {
@@ -170,9 +175,9 @@ export default {
 			}
 			this.isLoading = true
 			try {
-				await this.$store.dispatch('addAclToCurrentPerson', this.addAclForAPI)
+				await this.store.addAclToCurrentPerson(this.addAclForAPI)
 			} catch (e) {
-				const errorMessage = t('health', 'Failed to create share with {displayName}', { displayName: this.addAcl.displayName })
+				const errorMessage = t('health-connect', 'Failed to create share with {displayName}', { displayName: this.addAcl.displayName })
 				console.error(errorMessage, e)
 				showError(errorMessage)
 			}
@@ -182,15 +187,15 @@ export default {
 		clickEditAcl(acl) {
 			this.addAclForAPI = Object.assign({}, acl)
 			this.addAclForAPI.permissionEdit = !acl.permissionEdit
-			this.$store.dispatch('updateAclFromCurrentPerson', this.addAclForAPI)
+			this.store.updateAclFromCurrentPerson(this.addAclForAPI)
 		},
 		clickManageAcl(acl) {
 			this.addAclForAPI = Object.assign({}, acl)
 			this.addAclForAPI.permissionManage = !acl.permissionManage
-			this.$store.dispatch('updateAclFromCurrentPerson', this.addAclForAPI)
+			this.store.updateAclFromCurrentPerson(this.addAclForAPI)
 		},
 		clickDeleteAcl(acl) {
-			this.$store.dispatch('deleteAclFromCurrentPerson', acl)
+			this.store.deleteAclFromCurrentPerson(acl)
 		},
 	},
 }

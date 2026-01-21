@@ -25,7 +25,7 @@
 		<DataTable
 			:data="data"
 			:header="headerDefinition"
-			:entity-name="t('health', 'Activity')"
+			:entity-name="t('health-connect', 'Activity')"
 			@addItem="addItem"
 			@updateItem="updateItem"
 			@deleteItem="deleteItem"
@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import DataTable from '../../shared/DataTable'
+import DataTable from '../../shared/DataTable.vue'
 import moment from '@nextcloud/moment'
 
 export default {
@@ -56,7 +56,7 @@ export default {
 		headerDefinition() {
 			return [
 				{
-					name: t('health', 'Date'),
+					name: t('health-connect', 'Date'),
 					columnId: 'datetime',
 					type: 'datetime',
 					show: true,
@@ -65,81 +65,81 @@ export default {
 					},
 				},
 				{
-					name: t('health', 'Burned calories'),
+					name: t('health-connect', 'Burned calories'),
 					columnId: 'calories',
 					type: 'number',
 					show: this.person.activitiesColumnCalories,
-					suffix: ' ' + t('health', 'kcal', {}),
+					suffix: ' ' + t('health-connect', 'kcal', {}),
 				},
 				{
-					name: t('health', 'Activity duration'),
+					name: t('health-connect', 'Activity duration'),
 					columnId: 'duration',
 					type: 'number',
 					show: this.person.activitiesColumnDuration,
-					suffix: ' ' + t('health', 'min.', {}),
+					suffix: ' ' + t('health-connect', 'min.', {}),
 				},
 				{
-					name: t('health', 'Distance'),
+					name: t('health-connect', 'Distance'),
 					columnId: 'distance',
 					type: 'number',
 					show: this.person.activitiesColumnDistance,
 					suffix: ' ' + (this.person.activitiesDistanceUnit ? this.person.activitiesDistanceUnit : ''),
 				},
 				{
-					name: t('health', 'Category'),
+					name: t('health-connect', 'Category'),
 					columnId: 'category',
 					type: 'select',
 					options: [
-						{ id: 0, label: t('health', 'Running') },
-						{ id: 1, label: t('health', 'Yoga') },
-						{ id: 2, label: t('health', 'Gymnastics') },
-						{ id: 3, label: t('health', 'Climbing') },
-						{ id: 4, label: t('health', 'Fitness') },
-						{ id: 5, label: t('health', 'Workout') },
-						{ id: 6, label: t('health', 'Job') },
-						{ id: 7, label: t('health', 'Biking') },
-						{ id: 8, label: t('health', 'Swimming') },
-						{ id: 9, label: t('health', 'Walking') },
-						{ id: 10, label: t('health', 'Cardio') },
-						{ id: 11, label: t('health', 'Driving') },
-						{ id: 12, label: t('health', 'eSports') },
-						{ id: 13, label: t('health', 'Martial arts') },
-						{ id: 14, label: t('health', 'Team sports') },
-						{ id: 15, label: t('health', 'Sports with animals') },
-						{ id: 16, label: t('health', 'Adventure sports') },
-						{ id: 17, label: t('health', 'Mind sports') },
-						{ id: 18, label: t('health', 'Water sports') },
-						{ id: 19, label: t('health', 'Other') },
+						{ id: 0, label: t('health-connect', 'Running') },
+						{ id: 1, label: t('health-connect', 'Yoga') },
+						{ id: 2, label: t('health-connect', 'Gymnastics') },
+						{ id: 3, label: t('health-connect', 'Climbing') },
+						{ id: 4, label: t('health-connect', 'Fitness') },
+						{ id: 5, label: t('health-connect', 'Workout') },
+						{ id: 6, label: t('health-connect', 'Job') },
+						{ id: 7, label: t('health-connect', 'Biking') },
+						{ id: 8, label: t('health-connect', 'Swimming') },
+						{ id: 9, label: t('health-connect', 'Walking') },
+						{ id: 10, label: t('health-connect', 'Cardio') },
+						{ id: 11, label: t('health-connect', 'Driving') },
+						{ id: 12, label: t('health-connect', 'eSports') },
+						{ id: 13, label: t('health-connect', 'Martial arts') },
+						{ id: 14, label: t('health-connect', 'Team sports') },
+						{ id: 15, label: t('health-connect', 'Sports with animals') },
+						{ id: 16, label: t('health-connect', 'Adventure sports') },
+						{ id: 17, label: t('health-connect', 'Mind sports') },
+						{ id: 18, label: t('health-connect', 'Water sports') },
+						{ id: 19, label: t('health-connect', 'Other') },
 					],
 					show: this.person.activitiesColumnCategory,
 				},
 				{
-					name: t('health', 'Feeling after activity'),
+					name: t('health-connect', 'Feeling after activity'),
 					columnId: 'feeling',
 					type: 'select',
 					options: [
-						{ id: 0, label: t('health', 'Fantastic', {}) },
-						{ id: 1, label: t('health', 'Good', {}) },
-						{ id: 2, label: t('health', 'Okay', {}) },
-						{ id: 3, label: t('health', 'Bad', {}) },
-						{ id: 4, label: t('health', 'Horrible', {}) },
+						{ id: 0, label: t('health-connect', 'Fantastic', {}) },
+						{ id: 1, label: t('health-connect', 'Good', {}) },
+						{ id: 2, label: t('health-connect', 'Okay', {}) },
+						{ id: 3, label: t('health-connect', 'Bad', {}) },
+						{ id: 4, label: t('health-connect', 'Horrible', {}) },
 					],
 					show: this.person.activitiesColumnFeeling,
 				},
 				{
-					name: t('health', 'Training intensity'),
+					name: t('health-connect', 'Training intensity'),
 					columnId: 'intensity',
 					type: 'select',
 					options: [
-						{ id: 0, label: t('health', 'Low', {}) },
-						{ id: 1, label: t('health', 'Medium', {}) },
-						{ id: 2, label: t('health', 'High', {}) },
-						{ id: 3, label: t('health', 'Very high', {}) },
+						{ id: 0, label: t('health-connect', 'Low', {}) },
+						{ id: 1, label: t('health-connect', 'Medium', {}) },
+						{ id: 2, label: t('health-connect', 'High', {}) },
+						{ id: 3, label: t('health-connect', 'Very high', {}) },
 					],
 					show: this.person.activitiesColumnIntensity,
 				},
 				{
-					name: t('health', 'Comment'),
+					name: t('health-connect', 'Comment'),
 					columnId: 'comment',
 					type: 'longtext',
 					show: true,
@@ -150,15 +150,15 @@ export default {
 	methods: {
 		addItem(item) {
 			// console.debug('add item', item)
-			this.$store.dispatch('activitiesDatasetsAppend', item)
+			this.store.activitiesDatasetsAppend(item)
 		},
 		updateItem(item) {
 			console.debug('update item', item)
-			this.$store.dispatch('activitiesDatasetsUpdate', item)
+			this.store.activitiesDatasetsUpdate(item)
 		},
 		deleteItem(item) {
 			// console.debug('delete item', item)
-			this.$store.dispatch('activitiesDatasetsDelete', item)
+			this.store.activitiesDatasetsDelete(item)
 		},
 	},
 }

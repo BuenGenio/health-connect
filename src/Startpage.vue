@@ -1,7 +1,7 @@
 <template>
 	<div>
-		<NcEmptyContent :title="t('health', 'Health')"
-			:description="t('health', 'Track your health privately.')"
+		<NcEmptyContent :title="t('health-connect', 'Health')"
+			:description="t('health-connect', 'Track your health privately.')"
 		>
 			<template #icon>
 				<IconHealth />

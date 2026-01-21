@@ -23,29 +23,29 @@
 <template>
 	<div>
 		<p v-if="initialWeight">
-			{{ t('health', 'You started with {initialWeight}{unit} for your target.', transValues) }}
+			{{ t('health-connect', 'You started with {initialWeight}{unit} for your target.', transValues) }}
 		</p>
 		<p v-if="weight && target">
-			{{ t('health', 'Your actual weight is now {weight}{unit} and your target values {target}{unit}.', transValues) }}
+			{{ t('health-connect', 'Your actual weight is now {weight}{unit} and your target values {target}{unit}.', transValues) }}
 		</p>
 		<p v-if="weight && !target">
-			{{ t('health', 'Your actual weight is now {weight}{unit}.', transValues) }}
+			{{ t('health-connect', 'Your actual weight is now {weight}{unit}.', transValues) }}
 		</p>
 		<p v-if="weight > target && weight <= initialWeight">
-			{{ t('health', 'You lost already {diff}{unit} and you have {toGo}{unit} to go.', transValues) }}
+			{{ t('health-connect', 'You lost already {diff}{unit} and you have {toGo}{unit} to go.', transValues) }}
 			<br>
 			<br>
-			{{ t('health', 'Go on and eliminate the blue bar:', {}) }}
+			{{ t('health-connect', 'Go on and eliminate the blue bar:', {}) }}
 			<NcProgressBar
 				:value="getProgressbarValue"
 				:class="{'small':true}"
 			/>
 		</p>
 		<p v-if="weight > initialWeight && initialWeight !== null" class="alert red">
-			{{ t('health', 'Oops, you become more and more. Be careful!', {}) }}
+			{{ t('health-connect', 'Oops, you become more and more. Be careful!', {}) }}
 		</p>
 		<p v-if="weight <= target" class="green alert">
-			{{ t('health', 'Good, you reached your target!', {}) }}
+			{{ t('health-connect', 'Good, you reached your target!', {}) }}
 		</p>
 		<p v-if="weight <= target && bounty" class="bountyBox green">
 			{{ bounty }}
@@ -54,8 +54,9 @@
 </template>
 
 <script>
-import NcProgressBar from '@nextcloud/vue/dist/Components/NcProgressBar'
-import { mapState, mapGetters } from 'vuex'
+import { NcProgressBar } from '@nextcloud/vue'
+import { useHealthStore } from '../../../store/index.js'
+import { storeToRefs } from 'pinia'
 
 export default {
 	name: 'TextResultsLooseWeight',

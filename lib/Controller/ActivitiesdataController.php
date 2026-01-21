@@ -23,9 +23,9 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Controller;
+namespace OCA\HealthConnect\Controller;
 
-use OCA\Health\Services\ActivitiesdataService;
+use OCA\HealthConnect\Services\ActivitiesdataService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IRequest;

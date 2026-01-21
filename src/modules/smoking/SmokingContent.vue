@@ -23,7 +23,7 @@
 <template>
 	<div>
 		<h2>
-			{{ t('health', 'Smoking', {}) }}
+			{{ t('health-connect', 'Smoking', {}) }}
 		</h2>
 
 		<SmokingSavedMoney
@@ -33,7 +33,7 @@
 			:currency="person.currency"
 		/>
 
-		<h3>{{ t('health', 'Chart', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Chart', {}) }}</h3>
 		<SmokingChart
 			v-if="!loading"
 			:person="person"
@@ -41,7 +41,7 @@
 		/>
 		<div v-if="loading" class="icon-loading" />
 
-		<h3>{{ t('health', 'Data', {}) }}</h3>
+		<h3>{{ t('health-connect', 'Data', {}) }}</h3>
 		<SmokingTable
 			v-if="!loading"
 			:data="smokingData"
@@ -52,10 +52,11 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import SmokingTable from './SmokingTable'
-import SmokingChart from './SmokingChart'
-import SmokingSavedMoney from './SmokingSavedMoney'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import SmokingTable from './SmokingTable.vue'
+import SmokingChart from './SmokingChart.vue'
+import SmokingSavedMoney from './SmokingSavedMoney.vue'
 // import WeightChart from './WeightChart'
 
 export default {

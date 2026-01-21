@@ -26,7 +26,7 @@ import { generateUrl } from '@nextcloud/router'
 export class SleepApi {
 
 	url(url) {
-		url = `/apps/health/sleep${url}`
+		url = `/apps/health-connect/sleep${url}`
 		return generateUrl(url)
 	}
 

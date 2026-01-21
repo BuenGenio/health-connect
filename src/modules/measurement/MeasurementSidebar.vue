@@ -22,69 +22,70 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'Column selection', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Column selection', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.measurementColumnTemperature"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnTemperature', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnTemperature', value: $event.target.checked })"
 		>
-			{{ t('health', 'Temperature', {}) }}
+			{{ t('health-connect', 'Temperature', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnHeartRate"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnHeartRate', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnHeartRate', value: $event.target.checked })"
 		>
-			{{ t('health', 'Heart rate', {}) }}
+			{{ t('health-connect', 'Heart rate', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnBloodPres"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnBloodPres', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnBloodPres', value: $event.target.checked })"
 		>
-			{{ t('health', 'Blood pressure') }}
+			{{ t('health-connect', 'Blood pressure') }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnOxygenSat"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnOxygenSat', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnOxygenSat', value: $event.target.checked })"
 		>
-			{{ t('health', 'Oxygen saturation', {}) }}
+			{{ t('health-connect', 'Oxygen saturation', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnBloodSugar"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnBloodSugar', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnBloodSugar', value: $event.target.checked })"
 		>
-			{{ t('health', 'Blood sugar', {}) }}
+			{{ t('health-connect', 'Blood sugar', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnAppetite"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnAppetite', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnAppetite', value: $event.target.checked })"
 		>
-			{{ t('health', 'Appetite', {}) }}
+			{{ t('health-connect', 'Appetite', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnAllergies"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnAllergies', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnAllergies', value: $event.target.checked })"
 		>
-			{{ t('health', 'Allergies', {}) }}
+			{{ t('health-connect', 'Allergies', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.measurementColumnDefecation"
-			@change="$store.dispatch('setValue', { key: 'measurementColumnDefecation', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementColumnDefecation', value: $event.target.checked })"
 		>
-			{{ t('health', 'Defecation', {}) }}
+			{{ t('health-connect', 'Defecation', {}) }}
 		</NcActionCheckbox>
 
-		<li><h3>{{ t('health', 'General settings', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'General settings', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.measurementChartDetail"
-			@change="$store.dispatch('setValue', { key: 'measurementChartDetail', value: $event.target.checked })"
+			@change="store.setValue({ key: 'measurementChartDetail', value: $event.target.checked })"
 		>
-			{{ t('health', 'Show time detail chart', {}) }}
+			{{ t('health-connect', 'Show time detail chart', {}) }}
 		</NcActionCheckbox>
 	</ul>
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import { NcActionCheckbox } from '@nextcloud/vue'
 
 export default {
 	name: 'MeasurementSidebar',

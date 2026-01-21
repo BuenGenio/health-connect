@@ -22,44 +22,44 @@
 
 <template>
 	<ul>
-		<li><h3>{{ t('health', 'Column selection', {}) }}</h3></li>
+		<li><h3>{{ t('health-connect', 'Column selection', {}) }}</h3></li>
 		<NcActionCheckbox
 			:checked="person.activitiesColumnCalories"
-			@change="$store.dispatch('setValue', { key: 'activitiesColumnCalories', value: $event.target.checked })"
+			@change="store.setValue({ key: 'activitiesColumnCalories', value: $event.target.checked })"
 		>
-			{{ t('health', 'Burned calories', {}) }}
+			{{ t('health-connect', 'Burned calories', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.activitiesColumnDuration"
-			@change="$store.dispatch('setValue', { key: 'activitiesColumnDuration', value: $event.target.checked })"
+			@change="store.setValue({ key: 'activitiesColumnDuration', value: $event.target.checked })"
 		>
-			{{ t('health', 'Activity duration [minutes]', {}) }}
+			{{ t('health-connect', 'Activity duration [minutes]', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.activitiesColumnCategory"
-			@change="$store.dispatch('setValue', { key: 'activitiesColumnCategory', value: $event.target.checked })"
+			@change="store.setValue({ key: 'activitiesColumnCategory', value: $event.target.checked })"
 		>
-			{{ t('health', 'Category', {}) }}
+			{{ t('health-connect', 'Category', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.activitiesColumnFeeling"
-			@change="$store.dispatch('setValue', { key: 'activitiesColumnFeeling', value: $event.target.checked })"
+			@change="store.setValue({ key: 'activitiesColumnFeeling', value: $event.target.checked })"
 		>
-			{{ t('health', 'Feeling after the activity', {}) }}
+			{{ t('health-connect', 'Feeling after the activity', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.activitiesColumnIntensity"
-			@change="$store.dispatch('setValue', { key: 'activitiesColumnIntensity', value: $event.target.checked })"
+			@change="store.setValue({ key: 'activitiesColumnIntensity', value: $event.target.checked })"
 		>
-			{{ t('health', 'Activity intensity', {}) }}
+			{{ t('health-connect', 'Activity intensity', {}) }}
 		</NcActionCheckbox>
 		<NcActionCheckbox
 			:checked="person.activitiesColumnDistance"
-			@change="$store.dispatch('setValue', { key: 'activitiesColumnDistance', value: $event.target.checked })"
+			@change="store.setValue({ key: 'activitiesColumnDistance', value: $event.target.checked })"
 		>
-			{{ t('health', 'Distance', {}) }}
+			{{ t('health-connect', 'Distance', {}) }}
 		</NcActionCheckbox>
-		<li><h4>{{ t('health', 'Unit for distance', {}) }}</h4></li>
+		<li><h4>{{ t('health-connect', 'Unit for distance', {}) }}</h4></li>
 		<NcActionInput
 			type="text"
 			:value="person.activitiesDistanceUnit"
@@ -70,9 +70,10 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import NcActionCheckbox from '@nextcloud/vue/dist/Components/NcActionCheckbox'
-import NcActionInput from '@nextcloud/vue/dist/Components/NcActionInput'
+import { useHealthStore } from '../../store/index.js'
+import { storeToRefs } from 'pinia'
+import { NcActionCheckbox } from '@nextcloud/vue'
+import { NcActionInput } from '@nextcloud/vue'
 
 export default {
 	name: 'ActivitiesSidebar',
@@ -86,7 +87,7 @@ export default {
 	},
 	methods: {
 		updateDistanceUnit(e) {
-			this.$store.dispatch('setValue', { key: 'activitiesDistanceUnit', value: e.target[1].value })
+			this.store.setValue({ key: 'activitiesDistanceUnit', value: e.target[1].value })
 		},
 	},
 }

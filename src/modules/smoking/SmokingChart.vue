@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import Chart from '../../shared/Chart'
+import Chart from '../../shared/Chart.vue'
 
 export default {
 	name: 'SmokingChart',
@@ -53,7 +53,7 @@ export default {
 		setDefinitions() {
 			return [
 				{
-					title: t('health', 'Cigarettes', {}),
+					title: t('health-connect', 'Cigarettes', {}),
 					columnId: 'cigarettes',
 					timeId: 'date',
 					valueId: 'cigarettes',
@@ -66,7 +66,7 @@ export default {
 					show: this.person.smokingColumnCigarettes,
 				},
 				{
-					title: t('health', 'Desire level', {}),
+					title: t('health-connect', 'Desire level', {}),
 					columnId: 'desireLevel',
 					timeId: 'date',
 					valueId: 'desireLevel',
@@ -80,7 +80,7 @@ export default {
 					show: this.person.smokingColumnDesireLevel,
 				},
 				{
-					title: t('health', 'Saved money', {}),
+					title: t('health-connect', 'Saved money', {}),
 					columnId: 'savedMoney',
 					timeId: 'date',
 					valueId: 'calculate',
@@ -104,7 +104,7 @@ export default {
 					show: this.person.smokingColumnSavedMoney,
 				},
 				{
-					title: t('health', 'Goal', {}),
+					title: t('health-connect', 'Goal', {}),
 					columnId: 'goal',
 					timeId: 'date',
 					valueId: 'static',
@@ -116,7 +116,7 @@ export default {
 					show: !!this.person.smokingGoal,
 				},
 				{
-					title: t('health', 'Initial cigarettes', {}),
+					title: t('health-connect', 'Initial cigarettes', {}),
 					columnId: 'startValue',
 					timeId: 'date',
 					valueId: 'static',
@@ -132,7 +132,7 @@ export default {
 		options() {
 			return {
 				title: {
-					text: t('health', 'Chart'),
+					text: t('health-connect', 'Chart'),
 				},
 				responsive: true,
 				maintainAspectRatio: false,
@@ -155,7 +155,7 @@ export default {
 							},
 							scaleLabel: {
 								display: true,
-								labelString: t('health', 'Values'),
+								labelString: t('health-connect', 'Values'),
 							},
 							min: 0,
 							max: 100,

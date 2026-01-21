@@ -23,13 +23,13 @@ declare(strict_types=1);
  *
  */
 
-namespace OCA\Health\Services;
+namespace OCA\HealthConnect\Services;
 
 use Exception;
-use OCA\Health\Db\Medicationdata;
-use OCA\Health\Db\MedicationdataMapper;
-use OCA\Health\Db\MedicationPlan;
-use OCA\Health\Db\MedicationPlanMapper;
+use OCA\HealthConnect\Db\Medicationdata;
+use OCA\HealthConnect\Db\MedicationdataMapper;
+use OCA\HealthConnect\Db\MedicationPlan;
+use OCA\HealthConnect\Db\MedicationPlanMapper;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Http;
 

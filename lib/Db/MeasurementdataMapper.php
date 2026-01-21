@@ -21,7 +21,7 @@
  *
  */
 
-namespace OCA\Health\Db;
+namespace OCA\HealthConnect\Db;
 
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\Entity;
